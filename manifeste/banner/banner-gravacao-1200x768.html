@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2A0509;--wine:#5E0C18;--gold:#C9A877;--gold2:#DCC39C;--cream:#F4ECE1}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1200px;height:768px;overflow:hidden;background:#000}
+.b{position:relative;width:1200px;height:768px;overflow:hidden;color:var(--cream);font-family:Manrope,sans-serif;
+ background:radial-gradient(120% 140% at 0% 0%,#6b1423 0%,var(--wine) 30%,var(--ink) 80%);
+ display:flex;align-items:center;gap:56px;padding:0 72px}
+.b::after{content:"";position:absolute;inset:14px;border:1px solid rgba(201,168,119,.35);pointer-events:none;z-index:3}
+.txt{flex:1;z-index:2}
+.over{font-size:15px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.aula{display:inline-flex;align-items:center;gap:10px;margin-top:26px;font-size:14px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;
+ color:var(--ink);background:linear-gradient(135deg,var(--gold2),var(--gold));padding:9px 18px;border-radius:999px}
+.aula i{width:9px;height:9px;border-radius:50%;background:var(--wine)}
+h1{font-family:'Instrument Serif',serif;font-weight:400;line-height:.95;letter-spacing:-.01em;font-size:112px;margin:22px 0 20px}
+h1 em{color:var(--gold);font-style:italic}
+.kick{font-family:'Instrument Serif',serif;font-style:italic;color:var(--gold2);font-size:30px;line-height:1.2;margin-bottom:34px}
+.info{display:grid;grid-template-columns:auto auto;gap:18px 40px;border-top:1px solid rgba(201,168,119,.35);padding-top:26px;max-width:520px}
+.info span{display:block;font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.info b{display:block;font-family:'Instrument Serif',serif;font-weight:400;font-size:30px;line-height:1.1;color:var(--cream);margin-top:4px}
+.ph{position:relative;width:380px;height:620px;flex:none;z-index:2;background:url(../img/londres.jpg) 70% 40%/cover;border-radius:6px;
+ box-shadow:0 30px 60px -20px rgba(0,0,0,.6);outline:1px solid rgba(201,168,119,.4);overflow:hidden}
+.ph::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,5,9,.05) 40%,rgba(42,5,9,.6) 100%)}
+.play{position:absolute;left:50%;top:50%;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;
+ background:rgba(42,5,9,.55);border:1.5px solid var(--gold2);backdrop-filter:blur(4px)}
+.play::after{content:"";position:absolute;left:38px;top:30px;border-left:28px solid var(--gold2);border-top:18px solid transparent;border-bottom:18px solid transparent}
+.bar{position:absolute;left:22px;right:22px;bottom:24px;height:3px;background:rgba(244,236,225,.3);border-radius:2px}
+.bar::before{content:"";position:absolute;left:0;top:0;bottom:0;width:34%;background:var(--gold);border-radius:2px}
+.bar::after{content:"";position:absolute;left:34%;top:50%;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;background:var(--gold2)}
+</style></head><body>
+<div class="b">
+ <div class="txt">
+  <p class="over">Manifeste 2027 · Thais Ayumi</p>
+  <span class="aula"><i></i>Gravação completa</span>
+  <h1>Assista<br><em>quando quiser</em></h1>
+  <p class="kick">O encontro inteiro gravado, para rever no seu ritmo.</p>
+  <div class="info">
+   <div><span>Encontro</span><b>17 de dezembro</b></div>
+   <div><span>Duração</span><b>2 horas</b></div>
+   <div><span>Formato</span><b>Vídeo completo</b></div>
+   <div><span>Acesso</span><b>Na plataforma</b></div>
+  </div>
+ </div>
+ <div class="ph"><div class="play"></div><div class="bar"></div></div>
+</div>
+</body></html>
