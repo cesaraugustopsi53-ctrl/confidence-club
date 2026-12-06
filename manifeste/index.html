@@ -18,6 +18,22 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=3">
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+
+  <!-- Meta Pixel (Manifeste 2027) -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '1177174041321715');
+  window.MANIFESTE_PARAMS = { value: 37.00, currency: 'BRL', content_ids: ['manifeste-2027'], content_type: 'product', content_name: 'Manifeste 2027' };
+  fbq('track', 'PageView');
+  fbq('track', 'ViewContent', window.MANIFESTE_PARAMS);
+  </script>
 </head>
 <body>
 
@@ -209,6 +225,24 @@
 </footer>
 
 <a href="https://checkout.thebank.com.br/pt-BR/7535323583293251584" class="sticky" data-checkout>Quero manifestar 2027 · R$37</a>
+
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1177174041321715&amp;ev=PageView&amp;noscript=1" alt=""></noscript>
+
+<script>
+  // InitiateCheckout em qualquer botão de compra, disparado antes de ir pro checkout
+  (function () {
+    var NAV_DELAY_MS = 250;
+    document.querySelectorAll('a[data-checkout]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        var href = a.href;
+        try { if (window.fbq) fbq('track', 'InitiateCheckout', window.MANIFESTE_PARAMS); } catch (err) { console.warn('pixel', err); }
+        if (e.metaKey || e.ctrlKey || e.shiftKey || a.target === '_blank') return;
+        e.preventDefault();
+        setTimeout(function () { window.location.href = href; }, NAV_DELAY_MS);
+      });
+    });
+  })();
+</script>
 
 </body>
 </html>
