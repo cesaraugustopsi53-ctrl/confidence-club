@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2A0509;--wine:#5E0C18;--gold:#C9A877;--gold2:#DCC39C;--cream:#F4ECE1}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:300px;height:580px;overflow:hidden;background:#000}
+.b{position:relative;width:300px;height:580px;overflow:hidden;color:var(--cream);font-family:Manrope,sans-serif;
+ background:radial-gradient(140% 100% at 0% 100%,#6b1423 0%,var(--wine) 35%,var(--ink) 85%)}
+.b::after{content:"";position:absolute;inset:8px;border:1px solid rgba(201,168,119,.35);pointer-events:none;z-index:3}
+.ph{position:absolute;top:0;left:0;right:0;height:270px;background:url(../img/japao.jpg) 50% 30%/cover}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,5,9,0) 40%,rgba(74,9,18,.85) 82%,#4f0a15 100%)}
+.txt{position:absolute;left:0;right:0;bottom:0;padding:0 24px 28px;z-index:2}
+.over{font-size:9px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.aula{display:inline-block;margin-top:12px;font-size:9px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+ color:var(--ink);background:linear-gradient(135deg,var(--gold2),var(--gold));padding:6px 12px;border-radius:999px}
+h1{font-family:'Instrument Serif',serif;font-weight:400;line-height:.95;letter-spacing:-.01em;font-size:56px;margin:12px 0 10px}
+h1 em{color:var(--gold);font-style:italic}
+.kick{font-family:'Instrument Serif',serif;font-style:italic;color:var(--gold2);font-size:17px;line-height:1.2;margin-bottom:18px}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;border-top:1px solid rgba(201,168,119,.35);padding-top:14px}
+.info span{display:block;font-size:8px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.info b{display:block;font-family:'Instrument Serif',serif;font-weight:400;font-size:18px;line-height:1.1;color:var(--cream);margin-top:3px}
+</style></head><body>
+<div class="b">
+ <div class="ph"></div>
+ <div class="txt">
+  <p class="over">Manifeste 2027 · Thais Ayumi</p>
+  <span class="aula">Comece por aqui</span>
+  <h1>Como vai<br><em>funcionar</em></h1>
+  <p class="kick">Tudo o que você precisa saber para estar comigo ao vivo.</p>
+  <div class="info">
+   <div><span>Data</span><b>17 de dezembro</b></div>
+   <div><span>Horário</span><b>19h · Brasília</b></div>
+   <div><span>Onde</span><b>Google Meet</b></div>
+   <div><span>Duração</span><b>2 horas</b></div>
+  </div>
+ </div>
+</div>
+</body></html>
