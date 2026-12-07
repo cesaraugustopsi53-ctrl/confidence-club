@@ -46,7 +46,7 @@
 
   function precoHTML(l) {
     return l.parc
-      ? '<strong>' + l.parc + '</strong> <span class="avista">ou ' + l.vista + ' à vista</span>'
+      ? '<strong>' + l.parc + '</strong> <span class="avista">ou <strong>' + l.vista + '</strong> à vista</span>'
       : '<strong>' + l.vista + '</strong>';
   }
 

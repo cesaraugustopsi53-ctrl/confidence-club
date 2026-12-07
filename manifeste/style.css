@@ -222,3 +222,4 @@ footer a { color: var(--gold-2); text-decoration: none; }
 }
 
 .hero-evento { margin: 16px 0 0; }
+.hero-evento span { white-space: nowrap; }
