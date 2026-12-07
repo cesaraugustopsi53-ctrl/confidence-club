@@ -227,6 +227,10 @@ footer a { color: var(--gold-2); text-decoration: none; }
 .galeria.js-galeria { overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
 .galeria.js-galeria::-webkit-scrollbar { display: none; }
 .js-galeria .galeria-track { animation: none; }
+.galeria-livre { overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; padding: 0 16px; }
+.galeria-livre::-webkit-scrollbar { display: none; }
+.galeria-livre .galeria-track { animation: none; }
+.galeria-livre .galeria-dup { display: none; }
 .galeria-dica { display: none; text-align: center; margin: -14px 0 26px; font-size: .82rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: rgba(244, 236, 225, .7); }
 .galeria-dica .seta { display: inline-block; color: var(--gold); font-size: 1.1rem; margin-left: 6px; animation: cutucar 1.4s ease-in-out infinite; }
 @keyframes cutucar { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(7px); } }

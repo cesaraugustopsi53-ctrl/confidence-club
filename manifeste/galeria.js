@@ -9,6 +9,9 @@
   var reduzido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var temHover = window.matchMedia('(hover: hover)').matches;
 
+  // No celular: rolagem livre com o dedo, sem giro automático
+  if (!temHover) { gal.classList.add('galeria-livre'); return; }
+
   gal.classList.add('js-galeria');
 
   var pos = 0, ultimo = 0, parado = false, timer = null;
