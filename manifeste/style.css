@@ -224,3 +224,11 @@ footer a { color: var(--gold-2); text-decoration: none; }
 .faixa-evento { background: var(--gold); color: var(--ink, #2a0a10); text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 14px 12px; font-weight: 700; font-size: clamp(.78rem, 3.5vw, 1rem); letter-spacing: clamp(.04em, .6vw, .12em); text-transform: uppercase; }
 @media (max-width: 340px) { .faixa-evento { font-size: .7rem; letter-spacing: .02em; padding: 13px 8px; } }
 .hero-price .px { font-size: 1rem; font-weight: 500; color: rgba(244, 236, 225, .8); }
+.galeria.js-galeria { overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+.galeria.js-galeria::-webkit-scrollbar { display: none; }
+.js-galeria .galeria-track { animation: none; }
+.galeria-dica { display: none; text-align: center; margin: -14px 0 26px; font-size: .82rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: rgba(244, 236, 225, .7); }
+.galeria-dica .seta { display: inline-block; color: var(--gold); font-size: 1.1rem; margin-left: 6px; animation: cutucar 1.4s ease-in-out infinite; }
+@keyframes cutucar { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(7px); } }
+@media (hover: none) { .galeria-dica { display: block; } }
+@media (prefers-reduced-motion: reduce) { .galeria-dica .seta { animation: none; } }
