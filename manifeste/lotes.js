@@ -1,6 +1,3 @@
-// Manifeste 2027: lote atual por data, contagem regressiva e textos de urgência.
-// Configuração (datas e preços) fica em window.MF, no <head> do index.html.
-// Prévia de outra data: ?agora=2026-12-16T10:00 (só muda o que aparece na tela).
 (function () {
   'use strict';
   var MF = window.MF;
@@ -69,8 +66,8 @@
       } else st.textContent = 'Abre ' + l.abre;
     });
 
-    var nome = document.querySelector('[data-lote-nome]');
-    if (nome && f.tipo === 'venda') nome.textContent = f.lote.n + 'º lote';
+    var titulo = document.querySelector('[data-titulo-ingressos]');
+    if (titulo && f.tipo === 'venda' && !f.prox) titulo.innerHTML = 'Último lote: <em>garanta seu ingresso</em>';
 
     var linhas = document.querySelectorAll('[data-preco-linha]');
     var sticky = document.querySelector('[data-preco-sticky]');

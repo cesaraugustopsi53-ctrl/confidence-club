@@ -19,7 +19,6 @@
   <link rel="stylesheet" href="style.css?v=6">
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 
-  <!-- Meta Pixel (Manifeste 2027) -->
   <script>
   !function(f,b,e,v,n,t,s)
   {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -30,8 +29,6 @@
   s.parentNode.insertBefore(t,s)}(window, document,'script',
   'https://connect.facebook.net/en_US/fbevents.js');
   fbq('init', '1177174041321715');
-  // LOTES: datas de virada (horário de Brasília) e preços. Na virada, o preço na TheBank precisa subir junto.
-  // parc = texto do parcelado (null = mostrar só o valor à vista)
   window.MF = {
     evento: '2026-12-17T19:00:00-03:00',
     eventoFim: '2026-12-17T21:00:00-03:00',
@@ -53,20 +50,11 @@
 </head>
 <body>
 
-<!--
-  LOTES (2026-12-07): virada automática por data, configurada em window.MF no <head>.
-  1º lote R$37 até 10/12 23h59 · 2º lote R$59,90 até 14/12 23h59 · 3º lote R$79,90 até o evento (17/12 19h).
-  A página só muda o texto: o preço na TheBank precisa ser trocado na mesma hora de cada virada.
-  Parcelado dos lotes 2 e 3: preencher "parc" em window.MF quando souber o valor da TheBank.
-  Gravação: vendida à parte no checkout (order bump), não é "só ao vivo".
--->
-
 <div class="urgencia" data-urg>
   <span data-urg-msg>1º lote encerra quinta, 10/12, às 23h59</span>
   <span class="urg-timer" data-urg-timer></span>
 </div>
 
-<!-- HERO -->
 <section class="hero">
   <div class="hero-glow" aria-hidden="true"></div>
   <div class="wrap center hero-head">
@@ -77,7 +65,7 @@
 
   <div class="galeria" aria-label="Sonhos que a Thais realizou">
     <div class="galeria-track">
-        <figure class="gal-item"><img src="img/roma-coliseu.jpg" alt="Thais em Roma"><figcaption>Roma</figcaption></figure>
+        <figure class="gal-item"><img src="img/roma-coliseu.jpg" alt="Thais em Roma" fetchpriority="high"><figcaption>Roma</figcaption></figure>
         <figure class="gal-item gal-alta"><img src="img/aviao.jpg" alt="Champagne na janela do avião"><figcaption>Viajar com o máximo conforto</figcaption></figure>
         <figure class="gal-item"><img src="img/japao.jpg" alt="Thais no Japão"><figcaption>Japão</figcaption></figure>
         <figure class="gal-item"><img src="img/londres.jpg" alt="Thais em Londres" loading="lazy"><figcaption>Londres</figcaption></figure>
@@ -114,7 +102,6 @@
   </div>
 </section>
 
-<!-- PROVA -->
 <section class="sec sec-cream">
   <div class="wrap">
     <div class="center prova-head">
@@ -145,7 +132,6 @@
   </div>
 </section>
 
-<!-- EXPERIÊNCIA -->
 <section class="sec sec-paper">
   <div class="wrap exp-grid">
     <figure class="exp-photo">
@@ -165,7 +151,6 @@
   </div>
 </section>
 
-<!-- VIRADA -->
 <section class="sec sec-ink virada">
   <div class="wrap">
     <h2>Chega de assistir outras pessoas vivendo a vida que você deseja.</h2>
@@ -173,12 +158,11 @@
   </div>
 </section>
 
-<!-- INGRESSOS -->
 <section class="sec sec-wine" id="ingressos">
   <div class="wrap">
     <div class="center">
       <p class="overline">Ingressos</p>
-      <h2>Garanta seu lugar enquanto o <em data-lote-nome>1º lote</em> está aberto</h2>
+      <h2 data-titulo-ingressos>Garanta seu ingresso <em>antes do preço subir</em></h2>
       <p class="lead lead-light">Online e ao vivo · 2 horas · <span data-info="DATA_EVENTO">17 de dezembro, quinta, às 19h</span><br>O valor sobe a cada virada de lote.</p>
     </div>
     <div class="lotes">
@@ -209,7 +193,6 @@
   </div>
 </section>
 
-<!-- FAQ -->
 <section class="sec sec-cream">
   <div class="wrap faq">
     <div class="center">
@@ -235,7 +218,6 @@
   </div>
 </section>
 
-<!-- CTA FINAL -->
 <section class="sec sec-ink final">
   <div class="hero-glow" aria-hidden="true"></div>
   <div class="wrap center">
@@ -252,12 +234,11 @@
 
 <a href="https://checkout.thebank.com.br/pt-BR/7535323583293251584" class="sticky" data-checkout data-preco-sticky>Quero manifestar 2027 · 12x de R$3,82</a>
 
-<script src="lotes.js?v=1"></script>
+<script src="lotes.js?v=2"></script>
 
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1177174041321715&amp;ev=PageView&amp;noscript=1" alt=""></noscript>
 
 <script>
-  // InitiateCheckout em qualquer botão de compra, disparado antes de ir pro checkout
   (function () {
     var NAV_DELAY_MS = 250;
     document.querySelectorAll('a[data-checkout]').forEach(function (a) {
