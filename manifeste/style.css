@@ -68,7 +68,9 @@ h2 { font-size: clamp(2.1rem, 4.6vw, 3.4rem); }
 .hero { padding-bottom: clamp(56px, 8vw, 88px); }
 .hero-head, .hero-cta { position: relative; }
 .hero h1 { font-size: clamp(3.8rem, 11vw, 8rem); }
-.hero-kicker { font-family: var(--serif); font-size: clamp(1.4rem, 3vw, 2.1rem); line-height: 1.2; color: var(--cream); margin-top: 14px; }
+.hero h1.hero-promessa { font-size: clamp(2.5rem, 6.4vw, 4.6rem); line-height: 1.04; max-width: 15em; margin: 0 auto; }
+.hero-apoio { font-size: clamp(1.02rem, 1.8vw, 1.2rem); color: var(--gold-2); margin: 18px auto 0; max-width: 32em; }
+.hero-kicker { font-family: var(--serif); font-size: clamp(1.4rem, 3vw, 2.1rem); line-height: 1.2; color: var(--cream); margin: 0 auto 18px; }
 .hero-kicker em { color: var(--gold); }
 .hero-sub { font-size: clamp(1.02rem, 1.8vw, 1.2rem); color: var(--gold-2); margin: 0 auto 32px; max-width: 32em; }
 
