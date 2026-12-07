@@ -74,7 +74,7 @@
     if (f.tipo === 'venda') {
       var prefixo = f.lote.n === 1 ? 'Ingresso a partir de ' : 'Ingresso do ' + f.lote.n + 'º lote: ';
       linhas.forEach(function (p) { p.innerHTML = prefixo + precoHTML(f.lote); });
-      if (sticky) sticky.textContent = 'Quero manifestar 2027 · ' + (f.lote.parc || f.lote.vista);
+      if (sticky) sticky.textContent = 'Quero manifestar 2027';
       if (window.MANIFESTE_PARAMS) {
         window.MANIFESTE_PARAMS.value = f.lote.valor;
         window.MANIFESTE_PARAMS.content_name = 'Manifeste 2027 · ' + f.lote.n + 'º lote';
