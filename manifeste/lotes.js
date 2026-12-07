@@ -45,8 +45,9 @@
   }
 
   function precoHTML(l) {
+    // Só o parcelado em destaque; o à vista vem embaixo, discreto
     return l.parc
-      ? l.parc.replace(/^(\d+x de )?(.*)$/, function (_, x, v) { return (x ? '<span class="px">' + x.trim() + '</span> ' : '') + '<strong>' + v + '</strong>'; }) + ' <span class="avista">ou <strong>' + l.vista + '</strong> à vista</span>'
+      ? '<strong>' + l.parc + '</strong> <span class="avista">ou ' + l.vista + ' à vista</span>'
       : '<strong>' + l.vista + '</strong>';
   }
 
