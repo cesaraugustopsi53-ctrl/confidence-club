@@ -221,5 +221,5 @@ footer a { color: var(--gold-2); text-decoration: none; }
   .btn { width: 100%; padding: 18px 20px; }
 }
 
-.hero-evento { margin: 16px 0 0; }
-.hero-evento span { white-space: nowrap; }
+.faixa-evento { background: var(--gold); color: var(--ink, #2a0a10); text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 14px 12px; font-weight: 700; font-size: clamp(.78rem, 3.5vw, 1rem); letter-spacing: clamp(.04em, .6vw, .12em); text-transform: uppercase; }
+@media (max-width: 340px) { .faixa-evento { font-size: .7rem; letter-spacing: .02em; padding: 13px 8px; } }
