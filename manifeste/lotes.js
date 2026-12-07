@@ -72,8 +72,7 @@
     var linhas = document.querySelectorAll('[data-preco-linha]');
     var sticky = document.querySelector('[data-preco-sticky]');
     if (f.tipo === 'venda') {
-      var prefixo = f.lote.n === 1 ? 'Ingresso a partir de ' : 'Ingresso do ' + f.lote.n + 'º lote: ';
-      linhas.forEach(function (p) { p.innerHTML = prefixo + precoHTML(f.lote); });
+      linhas.forEach(function (p) { p.innerHTML = precoHTML(f.lote); });
       if (sticky) sticky.textContent = 'Quero manifestar 2027';
       if (window.MANIFESTE_PARAMS) {
         window.MANIFESTE_PARAMS.value = f.lote.valor;
@@ -105,10 +104,10 @@
     if (f.tipo === 'aovivo') { msg.textContent = 'Ao vivo agora'; timer.textContent = ''; return; }
 
     if (faltam === 0) { msg.textContent = 'É hoje, às 19h. Ainda dá tempo · começa em'; timer.textContent = relogio(f.evento - t); return; }
-    if (faltam === 1) { msg.textContent = 'É amanhã, às 19h · ' + f.lote.n + 'º lote por ' + (f.lote.parc || f.lote.vista); timer.textContent = ''; return; }
+    if (faltam === 1) { msg.textContent = 'É amanhã, às 19h'; timer.textContent = ''; return; }
     if (f.prox) {
       msg.textContent = f.lote.n + 'º lote encerra em';
-      timer.textContent = relogio(Date.parse(f.lote.fim) - t) + ' · depois sobe para ' + f.prox.vista;
+      timer.textContent = relogio(Date.parse(f.lote.fim) - t);
       return;
     }
     msg.textContent = 'Faltam ' + faltam + ' dias · último lote';
