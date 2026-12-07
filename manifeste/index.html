@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 
   <!-- Meta Pixel (Manifeste 2027) -->
@@ -30,7 +30,23 @@
   s.parentNode.insertBefore(t,s)}(window, document,'script',
   'https://connect.facebook.net/en_US/fbevents.js');
   fbq('init', '1177174041321715');
-  window.MANIFESTE_PARAMS = { value: 37.00, currency: 'BRL', content_ids: ['manifeste-2027'], content_type: 'product', content_name: 'Manifeste 2027' };
+  // LOTES: datas de virada (horário de Brasília) e preços. Na virada, o preço na TheBank precisa subir junto.
+  // parc = texto do parcelado (null = mostrar só o valor à vista)
+  window.MF = {
+    evento: '2026-12-17T19:00:00-03:00',
+    eventoFim: '2026-12-17T21:00:00-03:00',
+    lotes: [
+      { n: 1, valor: 37.00,  vista: 'R$37',    parc: '12x de R$3,82', fim: '2026-12-10T23:59:59-03:00', abre: null },
+      { n: 2, valor: 59.90,  vista: 'R$59,90', parc: null,            fim: '2026-12-14T23:59:59-03:00', abre: '11/12' },
+      { n: 3, valor: 79.90,  vista: 'R$79,90', parc: null,            fim: '2026-12-17T19:00:00-03:00', abre: '15/12' }
+    ]
+  };
+  window.MF.atual = (function () {
+    var agora = Date.now();
+    for (var i = 0; i < window.MF.lotes.length; i++) if (agora < Date.parse(window.MF.lotes[i].fim)) return window.MF.lotes[i];
+    return window.MF.lotes[window.MF.lotes.length - 1];
+  })();
+  window.MANIFESTE_PARAMS = { value: window.MF.atual.valor, currency: 'BRL', content_ids: ['manifeste-2027'], content_type: 'product', content_name: 'Manifeste 2027 · ' + window.MF.atual.n + 'º lote' };
   fbq('track', 'PageView');
   fbq('track', 'ViewContent', window.MANIFESTE_PARAMS);
   </script>
@@ -38,13 +54,17 @@
 <body>
 
 <!--
-  PENDÊNCIAS antes de divulgar:
-  OK Data: 17/12/2026 (quinta) às 19h, horário de Brasília (procurar "DATA_EVENTO")
-  2. Valores reais dos lotes 2 e 3 (hoje R$59,90 e R$79,90 são provisórios)
-  OK Checkout TheBank nos botões data-checkout (2026-12-06)
-  4. Confirmar se terá gravação/replay e ajustar o FAQ
-  Para virar o lote: mover a classe "is-atual" e trocar os textos de status.
+  LOTES (2026-12-07): virada automática por data, configurada em window.MF no <head>.
+  1º lote R$37 até 10/12 23h59 · 2º lote R$59,90 até 14/12 23h59 · 3º lote R$79,90 até o evento (17/12 19h).
+  A página só muda o texto: o preço na TheBank precisa ser trocado na mesma hora de cada virada.
+  Parcelado dos lotes 2 e 3: preencher "parc" em window.MF quando souber o valor da TheBank.
+  Gravação: vendida à parte no checkout (order bump), não é "só ao vivo".
 -->
+
+<div class="urgencia" data-urg>
+  <span data-urg-msg>1º lote encerra quinta, 10/12, às 23h59</span>
+  <span class="urg-timer" data-urg-timer></span>
+</div>
 
 <!-- HERO -->
 <section class="hero">
@@ -89,7 +109,7 @@
   <div class="wrap center hero-cta">
     <p class="hero-sub">2027 vai ser o ano em que você vai magnetizar mais dinheiro, realizar grandes sonhos e viver a vida que sempre desejou.</p>
     <a href="https://checkout.thebank.com.br/pt-BR/7535323583293251584" class="btn" data-checkout>Quero manifestar 2027</a>
-    <p class="hero-price">Ingresso a partir de <strong>12x de R$3,82</strong> <span class="avista">ou R$37 à vista</span></p>
+    <p class="hero-price" data-preco-linha>Ingresso a partir de <strong>12x de R$3,82</strong> <span class="avista">ou R$37 à vista</span></p>
   </div>
 </section>
 
@@ -157,29 +177,32 @@
   <div class="wrap">
     <div class="center">
       <p class="overline">Ingressos</p>
-      <h2>Garanta seu lugar enquanto o <em>1º lote</em> está aberto</h2>
+      <h2>Garanta seu lugar enquanto o <em data-lote-nome>1º lote</em> está aberto</h2>
       <p class="lead lead-light">Online e ao vivo · 2 horas · <span data-info="DATA_EVENTO">17 de dezembro, quinta, às 19h</span><br>O valor sobe a cada virada de lote.</p>
     </div>
     <div class="lotes">
-      <article class="lote is-atual">
-        <p class="lote-status">Disponível agora</p>
+      <article class="lote is-atual" data-lote="1">
+        <p class="lote-status">Disponível até 10/12</p>
         <p class="lote-nome">1º lote</p>
         <p class="lote-parc">12x de</p>
         <p class="lote-preco lote-preco-parc"><small>R$</small>3,82</p>
         <p class="lote-avista">ou R$37 à vista</p>
         <a href="https://checkout.thebank.com.br/pt-BR/7535323583293251584" class="btn" data-checkout>Quero meu ingresso</a>
+        <span class="lote-off">Encerrado em 10/12</span>
       </article>
-      <article class="lote">
-        <p class="lote-status">Em breve</p>
+      <article class="lote" data-lote="2">
+        <p class="lote-status">Abre 11/12</p>
         <p class="lote-nome">2º lote</p>
         <p class="lote-preco"><small>R$</small>59,90</p>
-        <span class="lote-off">Abre quando o 1º lote esgotar</span>
+        <a href="https://checkout.thebank.com.br/pt-BR/7535323583293251584" class="btn" data-checkout>Quero meu ingresso</a>
+        <span class="lote-off">De 11/12 a 14/12</span>
       </article>
-      <article class="lote">
-        <p class="lote-status">Em breve</p>
+      <article class="lote" data-lote="3">
+        <p class="lote-status">Abre 15/12</p>
         <p class="lote-nome">3º lote</p>
         <p class="lote-preco"><small>R$</small>79,90</p>
-        <span class="lote-off">Último lote</span>
+        <a href="https://checkout.thebank.com.br/pt-BR/7535323583293251584" class="btn" data-checkout>Quero meu ingresso</a>
+        <span class="lote-off">Último lote · de 15/12 até o evento</span>
       </article>
     </div>
   </div>
@@ -206,7 +229,7 @@
     </details>
     <details>
       <summary>Por que o preço muda?</summary>
-      <p>Os ingressos são vendidos em lotes. Quando um lote esgota, o próximo abre com um valor maior. Quanto antes você garantir, menos você paga.</p>
+      <p>Os ingressos são vendidos em lotes, cada um com data para virar: o 1º lote vai até 10/12, o 2º até 14/12 e o 3º até o início do evento. A cada virada o valor sobe. Quanto antes você garantir, menos você paga.</p>
     </details>
   </div>
 </section>
@@ -218,7 +241,7 @@
     <p class="overline">Manifeste 2027</p>
     <h2>O ano que você deseja começa na decisão que você toma <em>hoje</em>.</h2>
     <a href="https://checkout.thebank.com.br/pt-BR/7535323583293251584" class="btn" data-checkout>Quero manifestar 2027</a>
-    <p class="hero-price">Ingresso a partir de <strong>12x de R$3,82</strong> <span class="avista">ou R$37 à vista</span></p>
+    <p class="hero-price" data-preco-linha>Ingresso a partir de <strong>12x de R$3,82</strong> <span class="avista">ou R$37 à vista</span></p>
   </div>
 </section>
 
@@ -226,7 +249,9 @@
   <p>Thais Ayumi · <a href="../">thaisayumi.com.br</a></p>
 </footer>
 
-<a href="https://checkout.thebank.com.br/pt-BR/7535323583293251584" class="sticky" data-checkout>Quero manifestar 2027 · 12x de R$3,82</a>
+<a href="https://checkout.thebank.com.br/pt-BR/7535323583293251584" class="sticky" data-checkout data-preco-sticky>Quero manifestar 2027 · 12x de R$3,82</a>
+
+<script src="lotes.js?v=1"></script>
 
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1177174041321715&amp;ev=PageView&amp;noscript=1" alt=""></noscript>
 

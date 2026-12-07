@@ -186,6 +186,22 @@ footer a { color: var(--gold-2); text-decoration: none; }
   padding: 16px; border-radius: 999px; box-shadow: 0 12px 30px -8px rgba(20, 2, 4, .6);
 }
 
+/* URGÊNCIA (barra fixa no topo, controlada por lotes.js) */
+.urgencia {
+  position: sticky; top: 0; z-index: 60; display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 4px 10px;
+  background: var(--ink); color: var(--cream); border-bottom: 1px solid var(--line-gold);
+  padding: 10px 16px; font-size: .85rem; font-weight: 600; letter-spacing: .02em; text-align: center;
+}
+.urgencia .urg-timer { color: var(--gold); font-variant-numeric: tabular-nums; }
+.urgencia.is-final { background: var(--rose); border-bottom-color: transparent; }
+.urgencia.is-final .urg-timer { color: var(--cream); }
+.urgencia[hidden] { display: none; }
+
+/* Lotes: botão só no lote atual; encerrados riscados e apagados */
+.lote:not(.is-atual) .btn { display: none; }
+.lote.is-atual .lote-off { display: none; }
+.lote.is-encerrado { opacity: .5; }
+
 /* RESPONSIVO */
 @media (max-width: 900px) {
   .lotes { grid-template-columns: 1fr; max-width: 420px; margin-left: auto; margin-right: auto; }
