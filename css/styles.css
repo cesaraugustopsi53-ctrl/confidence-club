@@ -278,20 +278,18 @@ footer p { font-size: 0.8rem; color: rgba(255,255,255,0.4); line-height: 1.7; ma
   .sticky-cta-bar .btn-primary { flex: 1 1 100%; text-align: center; }
 }
 
-/* DEPOIMENTOS (prints reais de alunas) */
-#depoimentos { background: var(--preto); padding: 64px 0 56px; }
-#depoimentos .eyebrow { color: var(--dourado); text-align: center; }
-#depoimentos h2 { color: #fff; font-size: 1.8rem; font-weight: 700; text-align: center; line-height: 1.28; margin-bottom: 12px; }
-.depo-sub { color: var(--cinza-claro); text-align: center; font-size: 0.92rem; margin-bottom: 30px; }
-.depo-trilho { display: flex; align-items: flex-start; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 22px 6px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
-.depo-trilho::-webkit-scrollbar { display: none; }
-.depo-card { flex: 0 0 auto; width: 74vw; max-width: 290px; scroll-snap-align: center; padding: 0; background: #1a0204; border: 1px solid rgba(201, 168, 119, 0.45); border-radius: 10px; overflow: hidden; cursor: zoom-in; }
-.depo-card img { display: block; width: 100%; height: auto; max-height: 470px; object-fit: cover; object-position: top; }
-@media (min-width: 900px) { .depo-trilho { padding: 0 max(22px, calc((100vw - 900px) / 2)) 6px; } }
-.depo-nav { display: flex; justify-content: center; gap: 14px; margin-top: 24px; }
-.depo-nav button { width: 46px; height: 46px; border-radius: 50%; border: 1.5px solid var(--dourado); background: none; color: var(--dourado); font-size: 1.2rem; cursor: pointer; transition: all 0.2s; }
-.depo-nav button:hover { background: var(--dourado); color: var(--preto); }
-.depo-zoom { position: fixed; inset: 0; z-index: 1000; background: rgba(20, 2, 4, 0.94); display: flex; align-items: center; justify-content: center; padding: 56px 16px 20px; cursor: zoom-out; }
-.depo-zoom[hidden] { display: none; }
-.depo-zoom img { max-width: 100%; max-height: 100%; border-radius: 8px; }
-.depo-zoom button { position: absolute; top: 12px; right: 14px; width: 40px; height: 40px; border: none; background: none; color: var(--dourado); font-size: 2rem; line-height: 1; cursor: pointer; }
+/* DEPOIMENTOS (mesmo formato do site do Reconstrução Masculina) */
+#depoimentos, #mais-depoimentos { background: var(--preto); padding: 60px 0; }
+#mais-depoimentos { padding-bottom: 50px; }
+.dep-title { font-size: 1.8rem; font-weight: 700; color: #fff; text-align: center; line-height: 1.28; margin-bottom: 14px; }
+.dep-quote { font-size: 1.15rem; font-weight: 600; font-style: italic; color: var(--dourado); line-height: 1.5; margin-bottom: 12px; text-align: center; }
+.dep-sub { font-size: 0.95rem; color: rgba(255, 255, 255, 0.75); text-align: center; margin-bottom: 36px; line-height: 1.5; }
+.dep-label-pill { display: inline-flex; align-items: center; gap: 6px; background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(201, 168, 119, 0.35); border-radius: 50px; padding: 9px 18px; margin-bottom: 10px; font-size: 0.87rem; font-weight: 600; color: var(--dourado); }
+.dep-img-wrapper { border: 1.5px solid rgba(201, 168, 119, 0.38); border-radius: 14px; overflow: hidden; margin-bottom: 24px; background: #fff; }
+.dep-img-wrapper img, .dep-grid-item img { width: 100%; height: auto; display: block; }
+.mini-cta-dep { background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(201, 168, 119, 0.28); border-radius: 16px; padding: 28px 24px; text-align: center; margin-top: 8px; }
+.mini-cta-dep h3 { color: #fff; font-size: 1.3rem; font-weight: 700; margin-bottom: 16px; }
+.btn-outline-gold { display: inline-block; border: 2px solid var(--dourado); color: var(--dourado); font-weight: 700; font-size: 0.95rem; padding: 13px 32px; border-radius: 10px; text-decoration: none; letter-spacing: 0.02em; transition: background 0.2s; }
+.btn-outline-gold:hover { background: rgba(201, 168, 119, 0.12); }
+.dep-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; align-items: start; }
+.dep-grid-item { border: 1.5px solid rgba(201, 168, 119, 0.3); border-radius: 12px; overflow: hidden; background: #fff; }
