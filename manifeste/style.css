@@ -67,6 +67,34 @@ h2 { font-size: clamp(2.1rem, 4.6vw, 3.4rem); }
 }
 .hero { padding-bottom: clamp(56px, 8vw, 88px); }
 .hero-head, .hero-cta { position: relative; }
+
+/* DATA EM DESTAQUE (primeira coisa do site) */
+.data-destaque {
+  display: inline-flex; flex-direction: column; align-items: center; gap: 2px;
+  margin: 0 auto 26px; padding: 14px 30px 16px; border: 1.5px solid var(--gold); border-radius: 18px;
+  background: rgba(201, 168, 119, .1); box-shadow: 0 0 40px -12px rgba(201, 168, 119, .55);
+}
+.dd-tag { display: inline-flex; align-items: center; gap: 8px; font-size: .74rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--gold-2); }
+.dd-tag i { width: 8px; height: 8px; border-radius: 50%; background: #E2455A; box-shadow: 0 0 0 0 rgba(226, 69, 90, .7); animation: dd-pulso 1.8s infinite; }
+@keyframes dd-pulso { 70% { box-shadow: 0 0 0 9px rgba(226, 69, 90, 0); } 100% { box-shadow: 0 0 0 0 rgba(226, 69, 90, 0); } }
+.dd-dia { font-family: var(--serif); font-weight: 400; font-size: clamp(2.6rem, 10vw, 3.8rem); line-height: 1; color: var(--gold); }
+.dd-hora { font-size: clamp(1rem, 4.2vw, 1.2rem); font-weight: 700; color: var(--cream); }
+.dd-hora small { font-size: .78em; font-weight: 500; color: var(--gold-2); }
+.cta-data { font-weight: 700; color: var(--cream); font-size: 1.05rem; margin: -14px auto 14px; }
+
+/* AVISOS DE URGÊNCIA (canto de baixo, controlados por avisos.js) */
+.aviso {
+  position: fixed; left: 12px; bottom: 16px; z-index: 55; max-width: 330px;
+  display: flex; align-items: flex-start; gap: 10px; padding: 12px 34px 12px 12px;
+  background: var(--paper); color: var(--ink); border-radius: 14px; border-left: 4px solid var(--gold);
+  box-shadow: 0 14px 34px -10px rgba(20, 2, 4, .55); font-size: .88rem; line-height: 1.35;
+  opacity: 0; transform: translateY(16px); pointer-events: none; transition: opacity .35s, transform .35s;
+}
+.aviso.is-on { opacity: 1; transform: none; pointer-events: auto; }
+.aviso-ico { font-size: 1.3rem; line-height: 1.1; }
+.aviso-txt strong { color: var(--rose); }
+.aviso-x { position: absolute; top: 4px; right: 6px; border: 0; background: none; font-size: 1.2rem; line-height: 1; color: var(--muted); cursor: pointer; padding: 4px; }
+@media (max-width: 760px) { .aviso { bottom: 84px; right: 12px; max-width: none; } }
 .hero h1 { font-size: clamp(3.8rem, 11vw, 8rem); }
 .hero h1.hero-promessa { font-size: clamp(2.5rem, 6.4vw, 4.6rem); line-height: 1.04; max-width: 15em; margin: 0 auto; }
 .hero-apoio { font-size: clamp(1.02rem, 1.8vw, 1.2rem); color: var(--gold-2); margin: 18px auto 0; max-width: 32em; }
@@ -222,7 +250,8 @@ footer a { color: var(--gold-2); text-decoration: none; }
   .btn { width: 100%; padding: 18px 20px; }
 }
 
-.faixa-evento { background: var(--gold); color: var(--ink, #2a0a10); text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 14px 12px; font-weight: 700; font-size: clamp(.78rem, 3.5vw, 1rem); letter-spacing: clamp(.04em, .6vw, .12em); text-transform: uppercase; }
+.faixa-evento { background: var(--gold); color: var(--ink, #2a0a10); text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 18px 12px; font-weight: 600; font-size: clamp(.95rem, 4.3vw, 1.3rem); letter-spacing: clamp(.02em, .4vw, .08em); text-transform: uppercase; }
+.faixa-evento strong { font-weight: 800; }
 @media (max-width: 340px) { .faixa-evento { font-size: .7rem; letter-spacing: .02em; padding: 13px 8px; } }
 .hero-price .px { font-size: 1rem; font-weight: 500; color: rgba(244, 236, 225, .8); }
 .galeria.js-galeria { overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
