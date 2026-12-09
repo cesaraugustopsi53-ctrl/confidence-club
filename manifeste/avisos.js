@@ -48,6 +48,7 @@
     } else if (lote) {
       lista.unshift({ ico: '⚠️', txt: '<strong>Último lote.</strong> As vendas fecham quando o evento começar.' });
     }
+    lista.push({ ico: '🎁', txt: '<strong>+ 2 bônus:</strong> desafio de 21 dias e O Poder do Subconsciente.' });
     if (faltam > 1) lista.push({ ico: '⏳', txt: 'Faltam <strong>' + faltam + ' dias</strong> para o Manifeste 2027.' });
     else if (faltam === 1) lista.push({ ico: '⏳', txt: '<strong>É amanhã</strong>, às 19h.' });
     else lista.push({ ico: '⏳', txt: '<strong>É hoje</strong>, às 19h. Ainda dá tempo.' });
