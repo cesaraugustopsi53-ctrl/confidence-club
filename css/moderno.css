@@ -68,3 +68,65 @@ header { background: rgba(61, 5, 8, 0.94); -webkit-backdrop-filter: blur(10px); 
   .revela { opacity: 1; transform: none; transition: none; }
   .btn-primary, .btn-outline-white, .btn-outline-gold { transition: none; }
 }
+
+/* =========================================================
+   v2 · Fontes do Manifeste (Instrument Serif + Manrope) e visual mais atual
+   ========================================================= */
+:root { --serif-nova: 'Instrument Serif', Georgia, serif; --vinho-glow: #7a1a2b; }
+
+h1, h2, h3, .serif,
+#hero h1, #dor h2, #imagine h2, #comunidade h2, #pilares h2, #aplicacoes h2, #autoridade h2,
+#para-quem h2, #incluso h2, #nao-espere h2, #faq h2, #cta-final h2, .section-title, .dep-title,
+.mini-cta-dep h3, .oferta-title, .garantia-box h2, .vida-card h3, .aplic-card h3, .aut-nome, .pilar-card h3 {
+  font-family: var(--serif-nova); font-weight: 400; letter-spacing: -0.01em;
+}
+h1 em, h2 em, h3 em { font-style: italic; }
+
+/* tamanhos: a Instrument Serif é mais fina, pede letra maior */
+#hero h1 { font-size: clamp(3rem, 12vw, 4.6rem); line-height: 1.0; margin-bottom: 24px; }
+#hero h1 em { color: var(--dourado); }
+#dor h2, #imagine h2, #comunidade h2, #pilares h2, #aplicacoes h2, #para-quem h2, #incluso h2,
+#nao-espere h2, #faq h2, .section-title, .dep-title {
+  font-size: clamp(2.3rem, 9vw, 3.2rem); line-height: 1.04;
+}
+#autoridade h2 { font-size: clamp(2rem, 7.6vw, 2.7rem); line-height: 1.08; }
+#cta-final h2 { font-size: clamp(2.5rem, 10vw, 3.5rem); line-height: 1.02; }
+#cta-final h2 em, .dep-title em { color: var(--dourado); }
+.oferta-title { font-size: clamp(2.1rem, 8vw, 2.6rem); line-height: 1.05; }
+.garantia-box h2 { font-size: 2rem; line-height: 1.08; }
+.mini-cta-dep h3 { font-size: 2rem; line-height: 1.05; }
+.vida-card h3, .pilar-card h3 { font-size: 1.75rem; line-height: 1.1; }
+.aplic-card h3 { font-size: 1.9rem; line-height: 1.1; }
+.aut-nome { font-size: 2rem; }
+#comunidade h2 em, .aplic-card h3 em { font-style: italic; color: var(--vermelho); }
+
+/* preço legível, como no Manifeste */
+.preco-valor { font-family: 'Manrope', sans-serif; font-weight: 800; letter-spacing: -0.02em; font-size: 2.7rem; }
+
+/* texto corrido um pouco maior e mais macio */
+#hero .sub, #comunidade p, #autoridade p, #nao-espere p, .talvez { font-size: 1.06rem; }
+
+/* HERO e CTA final com brilho vinho, no estilo do Manifeste */
+#hero, #cta-final {
+  background:
+    radial-gradient(120% 70% at 50% 0%, rgba(158, 27, 44, 0.55) 0%, rgba(158, 27, 44, 0) 60%),
+    linear-gradient(180deg, #3d0508 0%, #2a0509 100%);
+}
+#hero { padding-top: 64px; }
+header { text-align: center; }
+
+/* respiro maior entre as seções */
+#dor, #comunidade, #pilares, #aplicacoes { padding-top: 84px; }
+#imagine, #para-quem, #incluso, #nao-espere, #oferta, #faq { padding-top: 76px; padding-bottom: 76px; }
+#cta-final { padding: 84px 0; }
+
+/* selos do topo com cara de vidro */
+.badge-pill { background: rgba(255, 255, 255, 0.85); border-color: rgba(107, 20, 35, 0.12); box-shadow: 0 4px 14px -8px rgba(61, 5, 8, 0.3); }
+
+/* faixa de etiqueta das seções */
+.eyebrow { letter-spacing: 0.2em; font-size: 0.74rem; }
+.oferta-badge { letter-spacing: 0.14em; text-transform: uppercase; font-size: 0.72rem; }
+
+/* FAQ mais limpo */
+.faq-item { border-bottom-color: rgba(107, 20, 35, 0.12); }
+.faq-question { padding-top: 20px; padding-bottom: 20px; font-weight: 600; }
