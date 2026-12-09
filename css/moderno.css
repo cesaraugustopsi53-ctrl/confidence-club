@@ -1,0 +1,70 @@
+/* Modernização leve: só aparência, sem mexer na ordem nem no conteúdo.
+   Carregado depois de styles.css. Para voltar ao visual anterior, basta remover o <link> deste arquivo. */
+
+body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; line-height: 1.6; }
+#hero h1 { letter-spacing: -0.015em; }
+
+/* HEADER com leve transparência */
+header { background: rgba(61, 5, 8, 0.94); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+
+/* BOTÕES */
+.btn-primary, .btn-outline-white, .btn-outline-gold {
+  position: relative; overflow: hidden; border-radius: 999px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn-primary {
+  display: flex; width: 100%;
+  background: linear-gradient(135deg, #7d1a2c 0%, #5a0f1c 100%);
+  color: #f1dcb8; font-size: 1.04rem; padding: 19px 26px;
+  box-shadow: 0 10px 26px -10px rgba(74, 14, 23, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+.btn-primary:hover { background: linear-gradient(135deg, #8a1f33 0%, #5f1020 100%); transform: translateY(-2px); box-shadow: 0 16px 30px -12px rgba(74, 14, 23, 0.8); }
+.btn-primary:active, .btn-outline-white:active, .btn-outline-gold:active { transform: translateY(0) scale(0.985); }
+
+/* seta que anda um pouco no hover */
+.btn-primary::after, .btn-outline-white::after, .btn-outline-gold::after { content: '→'; font-weight: 800; transition: transform 0.18s ease; }
+.btn-primary:hover::after, .btn-outline-white:hover::after, .btn-outline-gold:hover::after { transform: translateX(4px); }
+
+/* brilho passando no botão principal, de tempos em tempos */
+.btn-primary::before {
+  content: ''; position: absolute; top: 0; left: -60%; width: 40%; height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255, 236, 200, 0.28), transparent);
+  transform: skewX(-20deg); animation: brilho 4.5s ease-in-out infinite; pointer-events: none;
+}
+@keyframes brilho { 0%, 65% { left: -60%; } 100% { left: 130%; } }
+
+.btn-outline-white {
+  background: linear-gradient(135deg, var(--dourado), #e3c99e); color: var(--preto); border: none;
+  padding: 17px 30px; font-size: 1rem; box-shadow: 0 10px 26px -12px rgba(201, 168, 119, 0.8);
+}
+.btn-outline-white:hover { background: linear-gradient(135deg, #d4b585, #ecd6b0); color: var(--preto); transform: translateY(-2px); }
+.btn-outline-gold { border-radius: 999px; padding: 14px 30px; }
+.btn-outline-gold:hover { transform: translateY(-2px); }
+
+/* linha de segurança embaixo dos botões */
+.btn-seguro { margin-top: 12px; font-size: 0.8rem; color: var(--cinza); text-align: center; letter-spacing: 0.01em; }
+#cta-final .btn-seguro { color: rgba(255, 255, 255, 0.7); }
+
+.sticky-cta-bar { -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.sticky-cta-bar .btn-primary::before { display: none; }
+
+/* CARTÕES mais suaves */
+.talvez.destaque, .insight-card, .pilar-card, .para-quem-item, .negociar-list, .vida-card, .aplic-card, .garantia-box, .garantia-mini {
+  border-radius: 14px;
+}
+.vida-card, .aplic-card, .pilar-card, .insight-card, .negociar-list { box-shadow: 0 6px 22px -14px rgba(61, 5, 8, 0.35); }
+.oferta-card { border-radius: 20px; border-width: 1.5px; box-shadow: 0 22px 50px -24px rgba(61, 5, 8, 0.45); }
+.dep-img-wrapper, .dep-grid-item { box-shadow: 0 10px 28px -16px rgba(0, 0, 0, 0.6); }
+.plataforma-preview img { border-radius: 14px; }
+
+/* ENTRADA SUAVE das seções ao rolar (js/moderno.js) */
+.revela { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.revela.visivel { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-primary::before { animation: none; display: none; }
+  .revela { opacity: 1; transform: none; transition: none; }
+  .btn-primary, .btn-outline-white, .btn-outline-gold { transition: none; }
+}
