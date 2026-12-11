@@ -48,7 +48,7 @@
     // Só o parcelado em destaque; o à vista vem embaixo, discreto
     return l.parc
       ? '<strong>' + l.parc + '</strong> <span class="avista">ou ' + l.vista + ' à vista</span>'
-      : '<strong>' + l.vista + '</strong>';
+      : '<strong>Pagamento único de ' + l.vista.replace('R$ ', 'R$') + ' no ' + l.n + 'º lote.</strong> <span class="avista">Ao vivo, quinta, 17/12, às 19h.</span>';
   }
 
   // Textos que dependem só do lote (rodam uma vez e de novo na virada)
@@ -107,7 +107,7 @@
     if (faltam === 0) { msg.textContent = 'É hoje, às 19h. Ainda dá tempo · começa em'; timer.textContent = relogio(f.evento - t); return; }
     if (faltam === 1) { msg.textContent = 'É amanhã, às 19h'; timer.textContent = ''; return; }
     if (f.prox) {
-      msg.textContent = f.lote.n + 'º lote encerra em';
+      msg.textContent = f.lote.n + 'º lote por ' + f.lote.vista.replace('R$ ', 'R$') + ' até ' + f.lote.fim.slice(8, 10) + '/' + f.lote.fim.slice(5, 7) + '. Depois sobe pra ' + f.prox.vista.replace('R$ ', 'R$') + '.';
       timer.textContent = relogio(Date.parse(f.lote.fim) - t);
       return;
     }

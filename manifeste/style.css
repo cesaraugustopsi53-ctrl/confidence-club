@@ -277,3 +277,23 @@ footer a { color: var(--gold-2); text-decoration: none; }
 @keyframes cutucar { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(7px); } }
 @media (hover: none) { .galeria-dica { display: block; } }
 @media (prefers-reduced-motion: reduce) { .galeria-dica .seta { animation: none; } }
+
+/* Copy nova 2026-12-11: eyebrow, Você se reconhece, O problema, Método */
+.hero-eyebrow { font-size: .74rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); margin: 0 auto 20px; max-width: 34em; }
+.hero-price strong { font-size: 1.25rem; }
+.reconhece { max-width: 860px; }
+.reconhece h2 { max-width: 16em; margin: 0 auto; font-size: clamp(2rem, 4.6vw, 3.2rem); }
+.dores { list-style: none; margin-top: 44px; display: grid; gap: 14px; }
+.dores li { position: relative; background: var(--cream); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px 20px 58px; font-size: 1.05rem; font-weight: 500; }
+.dores li::before { content: ''; position: absolute; left: 22px; top: 24px; width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--rose); }
+.dores li::after { content: ''; position: absolute; left: 27px; top: 29px; width: 8px; height: 8px; border-radius: 50%; background: var(--rose); }
+.problema .wrap { position: relative; max-width: 860px; text-align: center; }
+.problema h2 { font-size: clamp(2.2rem, 5vw, 3.8rem); max-width: 15em; margin: 0 auto; }
+.problema-txt { margin-top: 36px; display: grid; gap: 18px; font-size: 1.1rem; color: rgba(244, 236, 225, .85); }
+.problema-forte { font-family: var(--serif); font-style: italic; font-size: clamp(1.5rem, 3vw, 2.1rem); line-height: 1.25; color: var(--gold); padding: 10px 0; }
+.pilares { list-style: none; margin-top: 32px; display: grid; gap: 22px; }
+.pilares li { display: flex; gap: 18px; align-items: flex-start; padding-bottom: 22px; border-bottom: 1px solid var(--line); }
+.pilares li:last-child { border-bottom: 0; padding-bottom: 0; }
+.pilar-n { font-family: var(--serif); font-size: 2.4rem; line-height: 1; color: var(--gold); min-width: 52px; }
+.pilares h3 { font-family: var(--serif); font-weight: 400; font-size: 1.8rem; line-height: 1.1; color: var(--rose); margin-bottom: 6px; }
+.pilares p { color: var(--muted); }
