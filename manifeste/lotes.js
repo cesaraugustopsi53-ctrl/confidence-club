@@ -107,8 +107,8 @@
     if (faltam === 0) { msg.textContent = 'É hoje, às 19h. Ainda dá tempo · começa em'; timer.textContent = relogio(f.evento - t); return; }
     if (faltam === 1) { msg.textContent = 'É amanhã, às 19h'; timer.textContent = ''; return; }
     if (f.prox) {
-      msg.textContent = f.lote.n + 'º lote por ' + f.lote.vista.replace('R$ ', 'R$') + ' até ' + f.lote.fim.slice(8, 10) + '/' + f.lote.fim.slice(5, 7) + '. Depois sobe pra ' + f.prox.vista.replace('R$ ', 'R$') + '.';
-      timer.textContent = relogio(Date.parse(f.lote.fim) - t);
+      msg.textContent = '🔥 ' + f.lote.n + 'º lote esgotando';
+      timer.textContent = '';
       return;
     }
     msg.textContent = 'Faltam ' + faltam + ' dias · último lote';
