@@ -1,3 +1,8 @@
+/* Fontes servidas pelo próprio site (antes vinham do Google e travavam a abertura) */
+@font-face { font-family: 'Instrument Serif'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/instrument-serif.woff2) format('woff2'); }
+@font-face { font-family: 'Instrument Serif'; font-style: italic; font-weight: 400; font-display: swap; src: url(fonts/instrument-serif-italic.woff2) format('woff2'); }
+@font-face { font-family: 'Manrope'; font-style: normal; font-weight: 400 800; font-display: swap; src: url(fonts/manrope.woff2) format('woff2'); }
+
 :root {
   --ink: #2A0509;
   --wine: #5E0C18;
@@ -297,3 +302,36 @@ footer a { color: var(--gold-2); text-decoration: none; }
 .pilar-n { font-family: var(--serif); font-size: 2.4rem; line-height: 1; color: var(--gold); min-width: 52px; }
 .pilares h3 { font-family: var(--serif); font-weight: 400; font-size: 1.8rem; line-height: 1.1; color: var(--rose); margin-bottom: 6px; }
 .pilares p { color: var(--muted); }
+
+/* 2026-12-11: galeria virou carrossel horizontal simples (sem animação), abaixo do Método */
+.galeria { display: flex; gap: 12px; overflow-x: auto; overflow-y: hidden; margin: 8px calc(-1 * var(--gutter)) 48px; padding: 4px var(--gutter) 14px;
+  scroll-snap-type: x mandatory; scroll-padding: 0 var(--gutter); -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain;
+  -webkit-mask-image: none; mask-image: none; scrollbar-width: thin; scrollbar-color: var(--gold) transparent; }
+.galeria .gal-item { scroll-snap-align: start; height: clamp(260px, 36vw, 400px); margin-top: 0; box-shadow: 0 18px 36px -22px rgba(42, 5, 9, .55); }
+.galeria .gal-item img { display: block; }
+
+/* Lotes: anterior esgotado (opaco, sem link), próximo em breve */
+.lote-selo { display: inline-block; padding: 10px 18px; border-radius: 999px; border: 1px solid var(--line-gold); font-size: .78rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--gold-2); }
+.lote.is-encerrado { opacity: .45; filter: grayscale(1); }
+.lote.is-encerrado .lote-preco { text-decoration: line-through; }
+.lote.is-breve { opacity: .75; }
+
+/* Topo: botão e preço na primeira dobra do celular */
+.hero-cta { margin-top: 22px; }
+.hero .hero-kicker { font-size: clamp(1.15rem, 2.6vw, 1.7rem); margin-bottom: 18px; }
+@media (max-width: 760px) {
+  .hero { padding-top: 26px; padding-bottom: 40px; }
+  .hero-eyebrow { margin-bottom: 14px; font-size: .68rem; }
+  .hero h1.hero-promessa { font-size: 2.15rem; }
+  .hero-apoio { font-size: .98rem; margin-top: 12px; }
+  .hero-cta { margin-top: 16px; }
+  .hero .hero-kicker { font-size: 1.08rem; margin-bottom: 14px; }
+  .hero-price { margin-top: 10px; }
+}
+
+/* O que vamos fazer juntas na quinta (itens chegam do César) */
+.encontro-lista { list-style: none; max-width: 760px; margin: 40px auto 0; display: grid; gap: 14px; }
+.encontro-lista li { display: flex; gap: 18px; align-items: center; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 18px 22px; }
+.encontro-lista p { font-size: 1.05rem; font-weight: 500; }
+#metodo, #bonus { border-top: 1px solid var(--line); }
+#thais .galeria .gal-item { height: clamp(220px, 30vw, 320px); }

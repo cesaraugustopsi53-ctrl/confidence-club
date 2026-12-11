@@ -48,7 +48,29 @@
     // Só o parcelado em destaque; o à vista vem embaixo, discreto
     return l.parc
       ? '<strong>' + l.parc + '</strong> <span class="avista">ou ' + l.vista + ' à vista</span>'
-      : '<strong>Pagamento único de ' + l.vista.replace('R$ ', 'R$') + ' no ' + l.n + 'º lote.</strong> <span class="avista">Ao vivo, quinta, 17/12, às 19h.</span>';
+      : '<strong>Pagamento único de ' + l.vista.replace('R$ ', 'R$') + ' no ' + l.n + 'º lote.</strong> <span class="avista">' + MF.dataTexto + '</span>';
+  }
+
+  var CHECKOUT = MF.checkout;
+
+  function ddmm(iso) { return iso.slice(8, 10) + '/' + iso.slice(5, 7); }
+  function precoCard(l) { return '<small>R$</small>' + l.vista.replace(/^R\$\s*/, ''); }
+
+  // Troca o botão/selo do card sem deixar link em lote que não está à venda
+  function acao(card, tipo) {
+    var velho = card.querySelector('.btn, .lote-selo');
+    var novo;
+    if (tipo === 'comprar') {
+      if (velho && velho.tagName === 'A') return;
+      novo = document.createElement('a');
+      novo.className = 'btn'; novo.href = CHECKOUT; novo.setAttribute('data-checkout', '');
+      novo.textContent = 'Quero meu ingresso';
+    } else {
+      novo = document.createElement('span');
+      novo.className = 'lote-selo';
+      novo.textContent = tipo === 'esgotado' ? 'Esgotado' : 'Em breve';
+    }
+    if (velho) card.replaceChild(novo, velho); else card.appendChild(novo);
   }
 
   // Textos que dependem só do lote (rodam uma vez e de novo na virada)
@@ -58,13 +80,16 @@
     cards.forEach(function (c) {
       var n = Number(c.getAttribute('data-lote'));
       var l = MF.lotes[n - 1];
+      if (!l) return;
       var st = c.querySelector('.lote-status');
-      c.classList.remove('is-atual', 'is-encerrado');
-      if (n < nAtual) { c.classList.add('is-encerrado'); st.textContent = 'Encerrado'; }
+      c.querySelector('.lote-preco').innerHTML = precoCard(l);
+      c.classList.remove('is-atual', 'is-encerrado', 'is-breve');
+      if (n < nAtual) { c.classList.add('is-encerrado'); st.textContent = 'Esgotado'; acao(c, 'esgotado'); }
       else if (n === nAtual) {
         c.classList.add('is-atual');
-        st.textContent = n === MF.lotes.length ? 'Último lote · disponível agora' : 'Disponível até ' + l.fim.slice(8, 10) + '/' + l.fim.slice(5, 7);
-      } else st.textContent = 'Abre ' + l.abre;
+        st.textContent = n === MF.lotes.length ? 'Último lote · disponível agora' : 'Disponível até ' + ddmm(l.fim);
+        acao(c, 'comprar');
+      } else { c.classList.add('is-breve'); st.textContent = 'Em breve · abre ' + l.abre; acao(c, 'breve'); }
     });
 
     var titulo = document.querySelector('[data-titulo-ingressos]');
@@ -104,15 +129,10 @@
     if (f.tipo === 'encerrado') { barra.hidden = true; return; }
     if (f.tipo === 'aovivo') { msg.textContent = 'Ao vivo agora'; timer.textContent = ''; return; }
 
-    if (faltam === 0) { msg.textContent = 'É hoje, às 19h. Ainda dá tempo · começa em'; timer.textContent = relogio(f.evento - t); return; }
-    if (faltam === 1) { msg.textContent = 'É amanhã, às 19h'; timer.textContent = ''; return; }
-    if (f.prox) {
-      msg.textContent = '🔥 ' + f.lote.n + 'º lote esgotando';
-      timer.textContent = '';
-      return;
-    }
-    msg.textContent = 'Faltam ' + faltam + ' dias · último lote';
     timer.textContent = '';
+    msg.textContent = f.prox
+      ? 'O preço sobe em ' + f.prox.abre
+      : 'Últimos dias: o encontro é ' + MF.dataCurta;
   }
 
   tick();

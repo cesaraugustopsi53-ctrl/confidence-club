@@ -15,7 +15,12 @@
   s.parentNode.insertBefore(t,s)}(window, document,'script',
   'https://connect.facebook.net/en_US/fbevents.js');
   fbq('init', '1177174041321715');
+  // CONFIGURAÇÃO ÚNICA de lotes e preços: barra do topo, cards, linhas de preço e pixel leem daqui.
+  // A virada é automática pela data (horário de Brasília, -03:00).
   window.MF = {
+    checkout: 'https://checkout.thebank.com.br/pt-BR/7535323583293251584',
+    dataTexto: 'Ao vivo, quinta, 17/12, às 19h.',
+    dataCurta: 'quinta, 17/12',
     evento: '2026-12-17T19:00:00-03:00',
     eventoFim: '2026-12-17T21:00:00-03:00',
     lotes: [
@@ -43,17 +48,16 @@
   <meta property="og:type" content="website">
   <meta name="theme-color" content="#2A0509">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=17">
+  <link rel="preload" href="fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=19">
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 
 </head>
 <body>
 
 <div class="urgencia" data-urg>
-  <span data-urg-msg>🔥 2º lote esgotando</span>
+  <span data-urg-msg>O preço sobe em 15/12</span>
   <span class="urg-timer" data-urg-timer></span>
 </div>
 
@@ -64,38 +68,6 @@
     <h1 class="hero-promessa">Em 2 horas ao vivo, você se transforma na <em>mulher que atrai</em> tudo que colocar no seu mapa dos sonhos.</h1>
     <p class="hero-apoio">2027 vai ser o ano em que tudo que você sonha começa a se realizar. Não porque o seu mapa ficou bonito. Porque você se tornou a mulher capaz de viver ele.</p>
   </div>
-
-  <div class="galeria" aria-label="Sonhos que a Thais realizou">
-    <div class="galeria-track">
-        <figure class="gal-item"><img src="img/roma-coliseu.jpg" srcset="img/m/roma-coliseu.jpg 480w, img/roma-coliseu.jpg 720w" sizes="(max-width: 760px) 160px, 360px" alt="Thais em Roma" fetchpriority="high"><figcaption>Roma</figcaption></figure>
-        <figure class="gal-item gal-alta"><img src="img/aviao.jpg" srcset="img/m/aviao.jpg 480w, img/aviao.jpg 540w" sizes="(max-width: 760px) 160px, 360px" alt="Champagne na janela do avião"><figcaption>Viajar com o máximo conforto</figcaption></figure>
-        <figure class="gal-item"><img src="img/japao.jpg" srcset="img/m/japao.jpg 480w, img/japao.jpg 720w" sizes="(max-width: 760px) 160px, 360px" alt="Thais no Japão"><figcaption>Japão</figcaption></figure>
-        <figure class="gal-item"><img data-src="img/londres.jpg" data-srcset="img/m/londres.jpg 480w, img/londres.jpg 720w" sizes="(max-width: 760px) 160px, 360px" alt="Thais em Londres" loading="lazy"><figcaption>Londres</figcaption></figure>
-        <figure class="gal-item"><img data-src="img/paris-louvre.jpg" data-srcset="img/m/paris-louvre.jpg 480w, img/paris-louvre.jpg 720w" sizes="(max-width: 760px) 160px, 360px" alt="Thais em Paris" loading="lazy"><figcaption>Paris</figcaption></figure>
-        <figure class="gal-item gal-alta"><img data-src="img/compras.jpg" data-srcset="img/m/compras.jpg 480w, img/compras.jpg 540w" sizes="(max-width: 760px) 160px, 360px" alt="Compras da Thais" loading="lazy"><figcaption>Me mimei muito</figcaption></figure>
-        <figure class="gal-item"><img data-src="img/dubai.jpg" data-srcset="img/m/dubai.jpg 480w, img/dubai.jpg 720w" sizes="(max-width: 760px) 160px, 360px" alt="Thais em Dubai" loading="lazy"><figcaption>Dubai</figcaption></figure>
-        <figure class="gal-item gal-alta"><img data-src="img/vendas.jpg" data-srcset="img/m/vendas.jpg 480w, img/vendas.jpg 540w" sizes="(max-width: 760px) 160px, 360px" alt="Notificações de vendas aprovadas" loading="lazy"><figcaption>Fiz dinheiro com leveza</figcaption></figure>
-        <figure class="gal-item"><img data-src="img/roma-trevi.jpg" data-srcset="img/m/roma-trevi.jpg 480w, img/roma-trevi.jpg 720w" sizes="(max-width: 760px) 160px, 360px" alt="Thais na Fontana di Trevi" loading="lazy"><figcaption>Roma</figcaption></figure>
-        <figure class="gal-item"><img data-src="img/abu-dhabi.jpg" data-srcset="img/m/abu-dhabi.jpg 480w, img/abu-dhabi.jpg 720w" sizes="(max-width: 760px) 160px, 360px" alt="Thais em Abu Dhabi" loading="lazy"><figcaption>Abu Dhabi</figcaption></figure>
-        <figure class="gal-item"><img data-src="img/flores.jpg" data-srcset="img/m/flores.jpg 480w, img/flores.jpg 720w" sizes="(max-width: 760px) 160px, 360px" alt="Thais recebendo flores" loading="lazy"><figcaption>Ser cuidada</figcaption></figure>
-        <figure class="gal-item"><img data-src="img/paris-eiffel.jpg" data-srcset="img/m/paris-eiffel.jpg 480w, img/paris-eiffel.jpg 720w" sizes="(max-width: 760px) 160px, 360px" alt="Thais e o marido em Paris" loading="lazy"><figcaption>Paris, a dois</figcaption></figure>
-      <div class="galeria-dup" aria-hidden="true">
-        <figure class="gal-item"><img data-src="img/roma-coliseu.jpg" data-srcset="img/m/roma-coliseu.jpg 480w, img/roma-coliseu.jpg 720w" sizes="(max-width: 760px) 160px, 360px" alt="" loading="lazy"><figcaption>Roma</figcaption></figure>
-        <figure class="gal-item gal-alta"><img data-src="img/aviao.jpg" data-srcset="img/m/aviao.jpg 480w, img/aviao.jpg 540w" sizes="(max-width: 760px) 160px, 360px" alt="" loading="lazy"><figcaption>Viajar com o máximo conforto</figcaption></figure>
-        <figure class="gal-item"><img data-src="img/japao.jpg" data-srcset="img/m/japao.jpg 480w, img/japao.jpg 720w" sizes="(max-width: 760px) 160px, 360px" alt="" loading="lazy"><figcaption>Japão</figcaption></figure>
-        <figure class="gal-item"><img data-src="img/londres.jpg" data-srcset="img/m/londres.jpg 480w, img/londres.jpg 720w" sizes="(max-width: 760px) 160px, 360px" alt="" loading="lazy"><figcaption>Londres</figcaption></figure>
-        <figure class="gal-item"><img data-src="img/paris-louvre.jpg" data-srcset="img/m/paris-louvre.jpg 480w, img/paris-louvre.jpg 720w" sizes="(max-width: 760px) 160px, 360px" alt="" loading="lazy"><figcaption>Paris</figcaption></figure>
-        <figure class="gal-item gal-alta"><img data-src="img/compras.jpg" data-srcset="img/m/compras.jpg 480w, img/compras.jpg 540w" sizes="(max-width: 760px) 160px, 360px" alt="" loading="lazy"><figcaption>Me mimei muito</figcaption></figure>
-        <figure class="gal-item"><img data-src="img/dubai.jpg" data-srcset="img/m/dubai.jpg 480w, img/dubai.jpg 720w" sizes="(max-width: 760px) 160px, 360px" alt="" loading="lazy"><figcaption>Dubai</figcaption></figure>
-        <figure class="gal-item gal-alta"><img data-src="img/vendas.jpg" data-srcset="img/m/vendas.jpg 480w, img/vendas.jpg 540w" sizes="(max-width: 760px) 160px, 360px" alt="" loading="lazy"><figcaption>Fiz dinheiro com leveza</figcaption></figure>
-        <figure class="gal-item"><img data-src="img/roma-trevi.jpg" data-srcset="img/m/roma-trevi.jpg 480w, img/roma-trevi.jpg 720w" sizes="(max-width: 760px) 160px, 360px" alt="" loading="lazy"><figcaption>Roma</figcaption></figure>
-        <figure class="gal-item"><img data-src="img/abu-dhabi.jpg" data-srcset="img/m/abu-dhabi.jpg 480w, img/abu-dhabi.jpg 720w" sizes="(max-width: 760px) 160px, 360px" alt="" loading="lazy"><figcaption>Abu Dhabi</figcaption></figure>
-        <figure class="gal-item"><img data-src="img/flores.jpg" data-srcset="img/m/flores.jpg 480w, img/flores.jpg 720w" sizes="(max-width: 760px) 160px, 360px" alt="" loading="lazy"><figcaption>Ser cuidada</figcaption></figure>
-        <figure class="gal-item"><img data-src="img/paris-eiffel.jpg" data-srcset="img/m/paris-eiffel.jpg 480w, img/paris-eiffel.jpg 720w" sizes="(max-width: 760px) 160px, 360px" alt="" loading="lazy"><figcaption>Paris, a dois</figcaption></figure>
-      </div>
-    </div>
-  </div>
-
 
   <div class="wrap center hero-cta">
     <p class="hero-kicker">Com Thais Ayumi, psicanalista, que realizou <em>100% do mapa dos sonhos</em> dela este ano.</p>
@@ -122,22 +94,24 @@
   </div>
 </section>
 
-<section class="sec sec-ink problema">
-  <div class="hero-glow" aria-hidden="true"></div>
+<section class="sec sec-cream" id="encontro" data-preencher>
   <div class="wrap">
-    <h2>O problema nunca foi o seu mapa. <em>Foi a mulher que olhava para ele.</em></h2>
-    <div class="problema-txt">
-      <p>Um quadro bonito, cheio de imagem do Pinterest, não realiza nada. E você é a prova. Quantos mapas você já fez que não deram em nada?</p>
-      <p class="problema-forte">Mapa nenhum atrai. Quem atrai é a mulher. A sua autoestima, a sua autoconfiança e a sua mentalidade decidem o que você recebe da vida.</p>
-      <p>Por isso o Manifeste 2027 não é uma oficina de montar mapa. Fazer o mapa é a menor parte. Eu vou te ensinar a fazer o mapa se tornar realidade, se transformando na mulher que atrai, sustenta e recebe tudo que colocar nele.</p>
+    <div class="center">
+      <h2>O que vamos fazer juntas <em>na quinta</em></h2>
     </div>
+    <ol class="encontro-lista">
+      <li><span class="pilar-n">01</span><p>[PREENCHER]</p></li>
+      <li><span class="pilar-n">02</span><p>[PREENCHER]</p></li>
+      <li><span class="pilar-n">03</span><p>[PREENCHER]</p></li>
+      <li><span class="pilar-n">04</span><p>[PREENCHER]</p></li>
+    </ol>
   </div>
 </section>
 
-<section class="sec sec-cream" id="metodo">
+<section class="sec sec-paper" id="metodo">
   <div class="wrap exp-grid">
     <figure class="exp-photo">
-      <img data-src="../img/thais-poltrona.jpg" alt="Thais Ayumi" loading="lazy">
+      <img src="img/w/thais-poltrona-420.webp" srcset="img/w/thais-poltrona-420.webp 420w, img/w/thais-poltrona-840.webp 840w" sizes="(max-width: 900px) 92vw, 440px" width="840" height="1426" alt="Thais Ayumi" loading="lazy" decoding="async">
     </figure>
     <div>
       <p class="overline overline-rose">Método Mulher Abundante</p>
@@ -152,7 +126,7 @@
   </div>
 </section>
 
-<section class="sec sec-paper">
+<section class="sec sec-cream" id="thais">
   <div class="wrap">
     <div class="center prova-head">
       <p class="overline overline-rose">Por que eu</p>
@@ -163,31 +137,57 @@
       <div class="mapa-col">
         <p class="mapa-tag">O que eu coloquei no quadro</p>
         <figure class="ph ph-mapa">
-          <img data-src="img/mapa-dos-sonhos.jpg" data-srcset="img/m/mapa-dos-sonhos.jpg 760w, img/mapa-dos-sonhos.jpg 1080w" sizes="(max-width: 760px) 250px, 600px" alt="Mapa dos sonhos da Thais com Japão, Roma, Dubai e viagens a dois" loading="lazy" width="1200" height="840">
+          <img src="img/w/mapa-dos-sonhos-600.webp" srcset="img/w/mapa-dos-sonhos-600.webp 600w, img/w/mapa-dos-sonhos-1080.webp 1080w" sizes="(max-width: 760px) 92vw, 600px" alt="Mapa dos sonhos da Thais com Japão, Roma, Dubai e viagens a dois" loading="lazy" decoding="async" width="1080" height="756">
         </figure>
       </div>
       <div class="mapa-seta" aria-hidden="true">→</div>
       <div class="mapa-col">
         <p class="mapa-tag mapa-tag-gold">O que eu vivi</p>
         <div class="real-grid">
-          <figure class="ph"><img data-src="img/japao.jpg" data-srcset="img/m/japao.jpg 480w, img/japao.jpg 720w" sizes="(max-width: 760px) 160px, 360px" alt="Thais no Japão" loading="lazy"><figcaption>Japão</figcaption></figure>
-          <figure class="ph"><img data-src="img/roma-trevi.jpg" data-srcset="img/m/roma-trevi.jpg 480w, img/roma-trevi.jpg 720w" sizes="(max-width: 760px) 160px, 360px" alt="Thais em Roma" loading="lazy"><figcaption>Roma</figcaption></figure>
-          <figure class="ph"><img data-src="img/dubai.jpg" data-srcset="img/m/dubai.jpg 480w, img/dubai.jpg 720w" sizes="(max-width: 760px) 160px, 360px" alt="Thais em Dubai" loading="lazy"><figcaption>Dubai</figcaption></figure>
-          <figure class="ph"><img data-src="img/paris-eiffel.jpg" data-srcset="img/m/paris-eiffel.jpg 480w, img/paris-eiffel.jpg 720w" sizes="(max-width: 760px) 160px, 360px" alt="Thais e o marido em Paris" loading="lazy"><figcaption>Viagens a dois</figcaption></figure>
+          <figure class="ph"><img src="img/w/japao-360.webp" srcset="img/w/japao-360.webp 360w, img/w/japao-720.webp 720w" sizes="(max-width: 760px) 44vw, 260px" width="720" height="877" alt="Thais no Japão" loading="lazy" decoding="async"><figcaption>Japão</figcaption></figure>
+          <figure class="ph"><img src="img/w/roma-trevi-360.webp" srcset="img/w/roma-trevi-360.webp 360w, img/w/roma-trevi-720.webp 720w" sizes="(max-width: 760px) 44vw, 260px" width="720" height="960" alt="Thais em Roma" loading="lazy" decoding="async"><figcaption>Roma</figcaption></figure>
+          <figure class="ph"><img src="img/w/dubai-360.webp" srcset="img/w/dubai-360.webp 360w, img/w/dubai-720.webp 720w" sizes="(max-width: 760px) 44vw, 260px" width="720" height="949" alt="Thais em Dubai" loading="lazy" decoding="async"><figcaption>Dubai</figcaption></figure>
+          <figure class="ph"><img src="img/w/paris-eiffel-360.webp" srcset="img/w/paris-eiffel-360.webp 360w, img/w/paris-eiffel-720.webp 720w" sizes="(max-width: 760px) 44vw, 260px" width="720" height="1080" alt="Thais e o marido em Paris" loading="lazy" decoding="async"><figcaption>Viagens a dois</figcaption></figure>
         </div>
       </div>
+    </div>
+
+    <div class="galeria" aria-label="Mais sonhos que a Thais realizou">
+      <figure class="gal-item gal-alta"><img src="img/w/aviao-360.webp" srcset="img/w/aviao-360.webp 360w, img/w/aviao-720.webp 720w" sizes="(max-width: 760px) 46vw, 300px" width="540" height="960" alt="Champagne na janela do avião" loading="lazy" decoding="async"><figcaption>Viajar com o máximo conforto</figcaption></figure>
+      <figure class="gal-item"><img src="img/w/londres-360.webp" srcset="img/w/londres-360.webp 360w, img/w/londres-720.webp 720w" sizes="(max-width: 760px) 46vw, 300px" width="720" height="960" alt="Thais em Londres" loading="lazy" decoding="async"><figcaption>Londres</figcaption></figure>
+      <figure class="gal-item"><img src="img/w/paris-louvre-360.webp" srcset="img/w/paris-louvre-360.webp 360w, img/w/paris-louvre-720.webp 720w" sizes="(max-width: 760px) 46vw, 300px" width="720" height="960" alt="Thais em Paris" loading="lazy" decoding="async"><figcaption>Paris</figcaption></figure>
+      <figure class="gal-item gal-alta"><img src="img/w/compras-360.webp" srcset="img/w/compras-360.webp 360w, img/w/compras-720.webp 720w" sizes="(max-width: 760px) 46vw, 300px" width="540" height="960" alt="Compras da Thais" loading="lazy" decoding="async"><figcaption>Me mimei muito</figcaption></figure>
+      <figure class="gal-item"><img src="img/w/abu-dhabi-360.webp" srcset="img/w/abu-dhabi-360.webp 360w, img/w/abu-dhabi-720.webp 720w" sizes="(max-width: 760px) 46vw, 300px" width="720" height="944" alt="Thais em Abu Dhabi" loading="lazy" decoding="async"><figcaption>Abu Dhabi</figcaption></figure>
+      <figure class="gal-item gal-alta"><img src="img/w/vendas-360.webp" srcset="img/w/vendas-360.webp 360w, img/w/vendas-720.webp 720w" sizes="(max-width: 760px) 46vw, 300px" width="540" height="960" alt="Notificações de vendas aprovadas" loading="lazy" decoding="async"><figcaption>Fiz dinheiro com leveza</figcaption></figure>
+      <figure class="gal-item"><img src="img/w/flores-360.webp" srcset="img/w/flores-360.webp 360w, img/w/flores-720.webp 720w" sizes="(max-width: 760px) 46vw, 300px" width="720" height="960" alt="Thais recebendo flores" loading="lazy" decoding="async"><figcaption>Ser cuidada</figcaption></figure>
     </div>
 
     <p class="prova-fecho center">Agora vou te ensinar o caminho.</p>
   </div>
 </section>
 
+<!-- FORA DA NOVA ORDEM (pedido de 11/12). Textos guardados aqui caso o César queira de volta:
+<section class="sec sec-ink problema">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="wrap">
+    <h2>O problema nunca foi o seu mapa. <em>Foi a mulher que olhava para ele.</em></h2>
+    <div class="problema-txt">
+      <p>Um quadro bonito, cheio de imagem do Pinterest, não realiza nada. E você é a prova. Quantos mapas você já fez que não deram em nada?</p>
+      <p class="problema-forte">Mapa nenhum atrai. Quem atrai é a mulher. A sua autoestima, a sua autoconfiança e a sua mentalidade decidem o que você recebe da vida.</p>
+      <p>Por isso o Manifeste 2027 não é uma oficina de montar mapa. Fazer o mapa é a menor parte. Eu vou te ensinar a fazer o mapa se tornar realidade, se transformando na mulher que atrai, sustenta e recebe tudo que colocar nele.</p>
+    </div>
+  </div>
+</section>
 <section class="sec sec-ink virada">
   <div class="wrap">
     <h2>Chega de assistir outras pessoas vivendo a vida que você deseja.</h2>
     <p class="virada-gold">Está na hora de manifestar a sua.</p>
   </div>
 </section>
+-->
+
+
+<!-- ESPAÇO PREPARADO: prova social (depoimentos reais de alunas). Aguardando conteúdo da Thais, não inventar. -->
 
 <section class="sec sec-cream" id="bonus">
   <div class="wrap">
@@ -204,7 +204,7 @@
       <article class="bonus-card">
         <p class="bonus-tag">🎁 Bônus 2</p>
         <h3>O Poder do Subconsciente</h3>
-        <p>Os insights que eu tive lendo esse livro e como você pode usar a força do seu subconsciente a favor dos seus sonhos.</p>
+        <p>Os insights que eu tive lendo <span data-preencher-txt="esse livro">[PREENCHER NOME DO LIVRO]</span> e como você pode usar a força do seu subconsciente a favor dos seus sonhos.</p>
       </article>
     </div>
   </div>
@@ -217,31 +217,30 @@
       <h2 data-titulo-ingressos>Garanta seu ingresso <em>antes do preço subir</em></h2>
       <p class="lead lead-light">Ao vivo · 2 horas · <span data-info="DATA_EVENTO">17 de dezembro, às 19h</span><br>🎁 + 2 bônus exclusivos · O valor sobe a cada virada de lote.</p>
     </div>
-    <div class="lotes">
-      <article class="lote is-atual" data-lote="1">
-        <p class="lote-status">Disponível até 10/12</p>
+    <div class="lotes" data-lotes>
+      <article class="lote is-encerrado" data-lote="1">
+        <p class="lote-status">Esgotado</p>
         <p class="lote-nome">1º lote</p>
         <p class="lote-preco"><small>R$</small>37</p>
-        <a href="https://checkout.thebank.com.br/pt-BR/7535323583293251584" class="btn" data-checkout>Quero meu ingresso</a>
-        <span class="lote-off">Encerrado em 10/12</span>
+        <span class="lote-selo">Esgotado</span>
       </article>
-      <article class="lote" data-lote="2">
-        <p class="lote-status">Abre 11/12</p>
+      <article class="lote is-atual" data-lote="2">
+        <p class="lote-status">Disponível até 14/12</p>
         <p class="lote-nome">2º lote</p>
         <p class="lote-preco"><small>R$</small>59</p>
         <a href="https://checkout.thebank.com.br/pt-BR/7535323583293251584" class="btn" data-checkout>Quero meu ingresso</a>
-        <span class="lote-off">De 11/12 a 14/12</span>
       </article>
-      <article class="lote" data-lote="3">
-        <p class="lote-status">Abre 15/12</p>
+      <article class="lote is-breve" data-lote="3">
+        <p class="lote-status">Em breve · abre 15/12</p>
         <p class="lote-nome">3º lote</p>
         <p class="lote-preco"><small>R$</small>79,90</p>
-        <a href="https://checkout.thebank.com.br/pt-BR/7535323583293251584" class="btn" data-checkout>Quero meu ingresso</a>
-        <span class="lote-off">Último lote · de 15/12 até o evento</span>
+        <span class="lote-selo">Em breve</span>
       </article>
     </div>
   </div>
 </section>
+
+<!-- ESPAÇO PREPARADO: garantia. Aguardando a regra real (prazo/condição) da Thais, não inventar. -->
 
 <section class="sec sec-cream">
   <div class="wrap faq">
@@ -260,6 +259,14 @@
     <details>
       <summary>Preciso preparar algum material?</summary>
       <p>Tenha papel, caneta e um lugar tranquilo para estar presente durante as 2 horas. As orientações completas chegam junto com o acesso.</p>
+    </details>
+    <details>
+      <summary>E se eu não puder assistir ao vivo?</summary>
+      <p>O encontro é ao vivo. Se quiser assistir depois, você pode adicionar a gravação por R$ 47 na hora da compra.</p>
+    </details>
+    <details>
+      <summary>Como recebo o acesso?</summary>
+      <p>O link chega no seu e-mail logo depois da compra. Confira se digitou o e-mail certo.</p>
     </details>
     <details>
       <summary>Por que o preço muda?</summary>
@@ -285,38 +292,42 @@
 <a href="https://checkout.thebank.com.br/pt-BR/7535323583293251584" class="sticky" data-checkout data-preco-sticky>Quero manifestar 2027</a>
 
 <script>
-  // Fotos fora da primeira tela só baixam depois que a página abriu (ou no primeiro toque/rolagem), para o pixel não disputar a conexão
+  // Conteúdo [PREENCHER] ainda não chegou: no ar fica escondido. Para revisar: ?revisar=1
   (function () {
-    var feito = false;
-    function soltar() {
-      if (feito) return; feito = true;
-      document.querySelectorAll("img[data-src]").forEach(function (i) {
-        if (i.dataset.srcset) i.srcset = i.dataset.srcset;
-        i.src = i.dataset.src;
-      });
-    }
-    window.addEventListener("load", function () { setTimeout(soltar, 300); });
-    ["scroll", "touchstart"].forEach(function (ev) { window.addEventListener(ev, soltar, { once: true, passive: true }); });
+    var revisar = /[?&]revisar=1/.test(location.search);
+    document.querySelectorAll('[data-preencher]').forEach(function (el) { if (!revisar) el.hidden = true; });
+    document.querySelectorAll('[data-preencher-txt]').forEach(function (el) { if (!revisar) el.textContent = el.getAttribute('data-preencher-txt'); });
   })();
 </script>
-<noscript><style>img[data-src]{display:none}</style></noscript>
-<script src="galeria.js?v=2"></script>
-<script src="lotes.js?v=9"></script>
-<script src="avisos.js?v=2"></script>
+<script src="lotes.js?v=11"></script>
+<script src="avisos.js?v=2" defer></script>
 
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1177174041321715&amp;ev=PageView&amp;noscript=1" alt=""></noscript>
 
 <script>
   (function () {
     var NAV_DELAY_MS = 250;
-    document.querySelectorAll('a[data-checkout]').forEach(function (a) {
-      a.addEventListener('click', function (e) {
-        var href = a.href;
+    var REPASSAR = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid'];
+    var daPagina = new URLSearchParams(location.search);
+    // Leva os parâmetros do anúncio para o checkout (também nos botões criados depois pelo lotes.js)
+    function comParametros(href) {
+      try {
+        var url = new URL(href);
+        REPASSAR.forEach(function (k) { var v = daPagina.get(k); if (v) url.searchParams.set(k, v); });
+        return url.toString();
+      } catch (err) { return href; }
+    }
+    document.querySelectorAll('a[data-checkout]').forEach(function (a) { a.href = comParametros(a.href); });
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[data-checkout]');
+      if (!a) return;
+      (function () {
+        var href = comParametros(a.href);
         try { if (window.fbq) fbq('track', 'InitiateCheckout', window.MANIFESTE_PARAMS); } catch (err) { console.warn('pixel', err); }
         if (e.metaKey || e.ctrlKey || e.shiftKey || a.target === '_blank') return;
         e.preventDefault();
         setTimeout(function () { window.location.href = href; }, NAV_DELAY_MS);
-      });
+      })();
     });
   })();
 </script>
