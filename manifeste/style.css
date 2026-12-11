@@ -353,3 +353,7 @@ footer a { color: var(--gold-2); text-decoration: none; }
 .dores li { display: flex; align-items: flex-start; gap: 14px; padding: 18px 20px; }
 .dores li::before { content: ''; position: static; flex: none; width: 9px; height: 9px; margin-top: .62em; border: 0; border-radius: 50%; background: var(--rose); }
 .dores li::after { content: none; display: none; }
+
+/* Carrossel "Tudo que eu manifestei em 2026" (depois dos pilares) */
+.galeria-faixa.sec { padding: clamp(56px, 8vw, 96px) 0; }
+.galeria-faixa h2 { margin-bottom: 32px; }
