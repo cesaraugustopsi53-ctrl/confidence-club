@@ -357,3 +357,8 @@ footer a { color: var(--gold-2); text-decoration: none; }
 /* Carrossel "Tudo que eu manifestei em 2026" (depois dos pilares) */
 .galeria-faixa.sec { padding: clamp(56px, 8vw, 96px) 0; }
 .galeria-faixa h2 { margin-bottom: 32px; }
+
+/* Versão curta do "O problema nunca foi o seu mapa" (antes dos pilares) */
+.problema-curto.sec { padding: clamp(56px, 8vw, 96px) 0; }
+.problema-curto .problema-forte { margin-top: 26px; padding: 0; }
+.problema-curto .problema-txt { display: block; margin: 14px auto 0; max-width: 30em; }
