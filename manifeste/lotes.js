@@ -44,11 +44,9 @@
     return { tipo: 'encerrado', evento: evento };
   }
 
+  // Embaixo do botão: só o preço do lote atual (pedido do César, 11/12)
   function precoHTML(l) {
-    // Só o parcelado em destaque; o à vista vem embaixo, discreto
-    return l.parc
-      ? '<strong>' + l.parc + '</strong> <span class="avista">ou ' + l.vista + ' à vista</span>'
-      : '<strong>Pagamento único de ' + l.vista.replace('R$ ', 'R$') + ' no ' + l.n + 'º lote.</strong> <span class="avista">' + MF.dataTexto + '</span>';
+    return '<strong>' + l.vista.replace(/^R\$\s*/, 'R$').replace(/,00$/, '') + '</strong>';
   }
 
   var CHECKOUT = MF.checkout;

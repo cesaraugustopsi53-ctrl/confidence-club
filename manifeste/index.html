@@ -52,7 +52,7 @@
 
   <link rel="preload" href="fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=21">
+  <link rel="stylesheet" href="style.css?v=22">
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 
 </head>
@@ -66,19 +66,17 @@
 <section class="hero">
   <div class="hero-glow" aria-hidden="true"></div>
   <div class="wrap center hero-head">
-    <p class="hero-eyebrow">Workshop ao vivo · 2 horas · Online · Quinta, 17/12, às 19h</p>
+    <p class="hero-data">Ao vivo e online · <strong>Quinta, 17/12, às 19h</strong></p>
     <h1 class="hero-promessa">Em 2 horas ao vivo, você se transforma na <em>mulher que atrai</em> tudo que colocar no seu mapa dos sonhos.</h1>
-    <p class="hero-apoio">2027 vai ser o ano em que tudo que você sonha começa a se realizar. Não porque o seu mapa ficou bonito. Porque você se tornou a mulher capaz de viver ele.</p>
   </div>
 
   <div class="wrap center hero-cta">
-    <p class="hero-kicker">Com Thais Ayumi, psicanalista, que realizou <em>100% do mapa dos sonhos</em> dela este ano.</p>
+    <p class="hero-com">Com Thais Ayumi, psicanalista</p>
     <a href="https://checkout.thebank.com.br/pt-BR/7535323583293251584" class="btn" data-checkout>Sim, 2027 é o meu ano</a>
-    <p class="hero-price" data-preco-linha><strong>Pagamento único de R$59 no 2º lote.</strong> <span class="avista">Ao vivo, quinta, 17/12, às 19h.</span></p>
+    <p class="hero-price" data-preco-linha><strong>R$59</strong></p>
   </div>
 </section>
 
-<div class="faixa-evento">📅 Ao vivo · <strong>Quinta, 17/12 · 19h</strong></div>
 
 <section class="sec sec-paper" id="reconhece">
   <div class="wrap reconhece">
@@ -283,7 +281,7 @@
     <p class="overline">Manifeste 2027</p>
     <h2>O ano que você deseja começa na decisão que você toma <em>hoje</em>.</h2>
     <a href="https://checkout.thebank.com.br/pt-BR/7535323583293251584" class="btn" data-checkout>Sim, 2027 é o meu ano</a>
-    <p class="hero-price" data-preco-linha><strong>Pagamento único de R$59 no 2º lote.</strong> <span class="avista">Ao vivo, quinta, 17/12, às 19h.</span></p>
+    <p class="hero-price" data-preco-linha><strong>R$59</strong></p>
   </div>
 </section>
 
@@ -291,7 +289,7 @@
   <p>Thais Ayumi · <a href="../">thaisayumi.com.br</a></p>
 </footer>
 
-<a href="https://checkout.thebank.com.br/pt-BR/7535323583293251584" class="sticky" data-checkout data-preco-sticky>Quero manifestar 2027</a>
+<a href="https://checkout.thebank.com.br/pt-BR/7535323583293251584" class="sticky" data-checkout data-preco-sticky hidden>Quero manifestar 2027</a>
 
 <script>
   // Conteúdo [PREENCHER] ainda não chegou: no ar fica escondido. Para revisar: ?revisar=1
@@ -301,7 +299,18 @@
     document.querySelectorAll('[data-preencher-txt]').forEach(function (el) { if (!revisar) el.textContent = el.getAttribute('data-preencher-txt'); });
   })();
 </script>
-<script src="lotes.js?v=11" defer></script>
+<script>
+  // Botão fixo do rodapé só aparece depois que o botão do topo sai da tela (nunca dois botões juntos)
+  (function () {
+    var fixo = document.querySelector('.sticky'), topo = document.querySelector('.hero .btn');
+    if (!fixo || !topo || !('IntersectionObserver' in window)) { if (fixo) fixo.hidden = false; return; }
+    new IntersectionObserver(function (e) {
+      var passou = !e[0].isIntersecting && e[0].boundingClientRect.top < 0;
+      fixo.hidden = !passou;
+    }).observe(topo);
+  })();
+</script>
+<script src="lotes.js?v=12" defer></script>
 <script src="avisos.js?v=2" defer></script>
 
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1177174041321715&amp;ev=PageView&amp;noscript=1" alt=""></noscript>

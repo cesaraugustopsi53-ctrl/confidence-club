@@ -335,3 +335,11 @@ footer a { color: var(--gold-2); text-decoration: none; }
 .encontro-lista p { font-size: 1.05rem; font-weight: 500; }
 #metodo, #bonus { border-top: 1px solid var(--line); }
 #thais .galeria .gal-item { height: clamp(220px, 30vw, 320px); }
+
+/* 2026-12-11 noite: topo enxuto (data 1 vez, só o preço embaixo do botão) */
+.hero-data { display: inline-block; margin: 0 auto 18px; padding: 8px 16px; border: 1px solid var(--line-gold); border-radius: 999px; font-size: .92rem; color: var(--gold-2); letter-spacing: .02em; }
+.hero-data strong { color: var(--cream); font-weight: 700; }
+.hero-com { font-size: 1rem; color: var(--gold-2); margin: 0 auto 18px; }
+.hero-price strong { font-family: var(--serif); font-weight: 400; font-size: 2.4rem; line-height: 1; }
+.sticky[hidden] { display: none !important; }
+@media (max-width: 760px) { .hero-data { font-size: .85rem; } .hero-cta { margin-top: 20px; } }
