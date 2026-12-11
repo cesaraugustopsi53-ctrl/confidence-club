@@ -377,3 +377,18 @@ footer a { color: var(--gold-2); text-decoration: none; }
   #thais .prova-fecho { font-size: 1.25rem; margin-top: 24px; }
   .real-grid figure, .real-grid .gal-item { max-height: 150px; }
 }
+
+/* 2026-12-11: topo com foto pequena da Thais (estilo byline) */
+.hero-topo { display: flex; align-items: center; justify-content: center; gap: 18px; margin: 0 auto 22px; max-width: 520px; }
+.hero-quem { text-align: left; display: flex; flex-direction: column; gap: 10px; }
+.hero-nome { font-family: var(--serif); font-size: 1.6rem; line-height: 1; color: var(--cream); margin: 0; }
+.hero-nome span { display: block; font-family: inherit; font-family: var(--sans, inherit); font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-2); margin-top: 6px; }
+.hero-topo .hero-data { margin: 0; display: flex; flex-direction: column; gap: 2px; padding: 8px 14px; border-radius: 14px; text-align: left; }
+.hero-foto { width: 160px; height: auto; aspect-ratio: 240 / 217; object-fit: cover; border-radius: 18px; flex: none;
+  -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent); mask-image: linear-gradient(to bottom, #000 70%, transparent); }
+.hero-sub { margin: 14px auto 0; font-size: 1.1rem; color: var(--gold-2); font-weight: 600; }
+@media (max-width: 760px) {
+  .hero-foto { width: 140px; }
+  .hero-nome { font-size: 1.45rem; }
+  .hero-topo { gap: 14px; margin-bottom: 18px; }
+}
