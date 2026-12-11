@@ -392,3 +392,8 @@ footer a { color: var(--gold-2); text-decoration: none; }
   .hero-nome { font-size: 1.45rem; }
   .hero-topo { gap: 14px; margin-bottom: 18px; }
 }
+
+/* Foto da Thais embaixo do preço, no topo */
+.hero-thais { margin: 26px auto 0; width: 220px; }
+.hero-thais img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; border-radius: 18px; border: 1px solid var(--line-gold); display: block; }
+.hero-thais figcaption { margin-top: 12px; font-family: var(--serif); font-size: 1.35rem; color: var(--cream); }
