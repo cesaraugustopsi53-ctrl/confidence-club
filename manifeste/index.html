@@ -4,15 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="preconnect" href="https://connect.facebook.net">
-  <link rel="preload" href="https://connect.facebook.net/en_US/fbevents.js" as="script">
   <script>
   !function(f,b,e,v,n,t,s)
   {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
   n.callMethod.apply(n,arguments):n.queue.push(arguments)};
   if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-  n.queue=[];t=b.createElement(e);t.async=!0;
-  t.src=v;s=b.getElementsByTagName(e)[0];
-  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  n.queue=[];
+  // O fbevents.js entra logo depois que o conteúdo aparece na tela (primeira pintura), ou em no máximo 2,5s.
+  // O PageView/ViewContent já ficam na fila (fbq abaixo) e são enviados assim que o script chega.
+  var feito=0,carregar=function(){if(feito)return;feito=1;t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)};
+  try{new PerformanceObserver(function(l){l.getEntries().forEach(function(x){if(x.name==='first-contentful-paint')setTimeout(carregar,50)})}).observe({type:'paint',buffered:true})}catch(_){f.addEventListener('load',carregar)}
+  setTimeout(carregar,2500)}(window, document,'script',
   'https://connect.facebook.net/en_US/fbevents.js');
   fbq('init', '1177174041321715');
   // CONFIGURAÇÃO ÚNICA de lotes e preços: barra do topo, cards, linhas de preço e pixel leem daqui.
@@ -50,7 +52,7 @@
 
   <link rel="preload" href="fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=19">
+  <link rel="stylesheet" href="style.css?v=21">
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 
 </head>
@@ -299,7 +301,7 @@
     document.querySelectorAll('[data-preencher-txt]').forEach(function (el) { if (!revisar) el.textContent = el.getAttribute('data-preencher-txt'); });
   })();
 </script>
-<script src="lotes.js?v=11"></script>
+<script src="lotes.js?v=11" defer></script>
 <script src="avisos.js?v=2" defer></script>
 
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1177174041321715&amp;ev=PageView&amp;noscript=1" alt=""></noscript>
