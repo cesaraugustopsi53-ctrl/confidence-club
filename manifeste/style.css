@@ -343,3 +343,13 @@ footer a { color: var(--gold-2); text-decoration: none; }
 .hero-price strong { font-family: var(--serif); font-weight: 400; font-size: 2.4rem; line-height: 1; }
 .sticky[hidden] { display: none !important; }
 @media (max-width: 760px) { .hero-data { font-size: .85rem; } .hero-cta { margin-top: 20px; } }
+
+/* Carrossel de fotos logo abaixo do botão do topo, continuando o fundo vinho */
+.galeria-faixa { background: var(--ink); padding: 0 0 44px; }
+.galeria-faixa .galeria { margin: 0; padding: 4px var(--gutter) 10px; }
+.galeria-faixa .gal-item { height: clamp(240px, 30vw, 340px); border-color: var(--line-gold); }
+
+/* Você se reconhece: um pontinho vermelho alinhado à primeira linha */
+.dores li { display: flex; align-items: flex-start; gap: 14px; padding: 18px 20px; }
+.dores li::before { content: ''; position: static; flex: none; width: 9px; height: 9px; margin-top: .62em; border: 0; border-radius: 50%; background: var(--rose); }
+.dores li::after { content: none; display: none; }
