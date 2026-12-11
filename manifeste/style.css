@@ -397,3 +397,25 @@ footer a { color: var(--gold-2); text-decoration: none; }
 .hero-thais { margin: 26px auto 0; width: 220px; }
 .hero-thais img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; border-radius: 18px; border: 1px solid var(--line-gold); display: block; }
 .hero-thais figcaption { margin-top: 12px; font-family: var(--serif); font-size: 1.35rem; color: var(--cream); }
+
+/* 2026-12-11: escala de tipografia única no celular (título do topo é o maior, seções todas iguais) */
+@media (max-width: 760px) {
+  .hero h1.hero-promessa { font-size: 2.1rem; line-height: 1.06; }
+  .hero-sub { font-size: 1.05rem; margin-top: 12px; }
+  .hero-cta { margin-top: 22px; }
+  .hero-price strong { font-size: 2.1rem; }
+  .hero-thais { width: 200px; margin-top: 22px; }
+  .hero-thais figcaption { font-size: 1.2rem; margin-top: 10px; }
+
+  .sec h2, #thais h2, .problema-curto h2, .galeria-faixa h2 { font-size: 1.8rem; line-height: 1.12; }
+  .sec h3 { font-size: 1.45rem; }
+  .problema-curto .problema-forte { font-size: 1.3rem; margin-top: 20px; }
+  .problema-curto .problema-txt { font-size: 1rem; }
+  #thais .prova-fecho { font-size: 1.2rem; }
+  .overline, .mapa-tag { font-size: .7rem; }
+
+  /* tudo centralizado, como o resto da página */
+  #thais .mapa-tag { text-align: center; }
+  #metodo .overline, #metodo h2, #metodo .lead { text-align: center; }
+  .sec { padding: 64px 0; }
+}
