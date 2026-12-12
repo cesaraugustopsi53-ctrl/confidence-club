@@ -27,7 +27,7 @@
     eventoFim: '2026-12-17T21:00:00-03:00',
     lotes: [
       { n: 1, valor: 37.00,  vista: 'R$ 37,00', parc: '12x R$ 3,82', fim: '2026-12-10T23:59:59-03:00', abre: null },
-      { n: 2, valor: 59,     vista: 'R$ 59'   , parc: null,            fim: '2026-12-14T23:59:59-03:00', abre: '11/12' },
+      { n: 2, valor: 59,     vista: 'R$ 59'   , parc: '12x de R$ 6,10',            fim: '2026-12-14T23:59:59-03:00', abre: '11/12' },
       { n: 3, valor: 79.90,  vista: 'R$ 79,90', parc: null,            fim: '2026-12-17T19:00:00-03:00', abre: '15/12' }
     ]
   };
@@ -52,7 +52,7 @@
 
   <link rel="preload" href="fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=30">
+  <link rel="stylesheet" href="style.css?v=31">
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 
 </head>
@@ -227,6 +227,7 @@
         <p class="lote-status">Disponível até 14/12</p>
         <p class="lote-nome">2º lote</p>
         <p class="lote-preco"><small>R$</small>59</p>
+        <p class="lote-parc">ou 12x de R$ 6,10 no cartão</p>
         <a href="https://checkout.thebank.com.br/pt-BR/7535323583293251584" class="btn" data-checkout>Quero meu ingresso</a>
       </article>
       <article class="lote is-breve" data-lote="3">
@@ -261,7 +262,7 @@
     </details>
     <details>
       <summary>E se eu não puder assistir ao vivo?</summary>
-      <p>O encontro é ao vivo. Se quiser assistir depois, você pode adicionar a gravação por R$ 47 na hora da compra.</p>
+      <p>O encontro é ao vivo. Se quiser assistir depois, você pode adicionar a gravação por R$ 47 (ou 12x de R$ 4,85) na hora da compra.</p>
     </details>
     <details>
       <summary>Como recebo o acesso?</summary>
@@ -301,7 +302,7 @@
     }).observe(topo);
   })();
 </script>
-<script src="lotes.js?v=12" defer></script>
+<script src="lotes.js?v=13" defer></script>
 <script src="avisos.js?v=2" defer></script>
 
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1177174041321715&amp;ev=PageView&amp;noscript=1" alt=""></noscript>

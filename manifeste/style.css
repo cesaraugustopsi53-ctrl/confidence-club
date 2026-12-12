@@ -419,3 +419,6 @@ footer a { color: var(--gold-2); text-decoration: none; }
   #metodo .overline, #metodo h2, #metodo .lead { text-align: center; }
   .sec { padding: 64px 0; }
 }
+
+/* 12/12: parcelado do lote à venda, colado no preço */
+.lote .lote-parc { margin: -18px 0 24px; font-size: .95rem; font-weight: 600; color: rgba(244, 236, 225, .85); }

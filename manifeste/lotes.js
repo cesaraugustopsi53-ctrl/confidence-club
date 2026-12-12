@@ -81,6 +81,12 @@
       if (!l) return;
       var st = c.querySelector('.lote-status');
       c.querySelector('.lote-preco').innerHTML = precoCard(l);
+      // Parcelado aparece só no lote à venda, igual ao checkout (evita a surpresa na hora de pagar)
+      var parc = c.querySelector('.lote-parc');
+      if (n === nAtual && l.parc) {
+        if (!parc) { parc = document.createElement('p'); parc.className = 'lote-parc'; c.querySelector('.lote-preco').insertAdjacentElement('afterend', parc); }
+        parc.textContent = 'ou ' + l.parc + ' no cartão';
+      } else if (parc) { parc.parentNode.removeChild(parc); }
       c.classList.remove('is-atual', 'is-encerrado', 'is-breve');
       if (n < nAtual) { c.classList.add('is-encerrado'); st.textContent = 'Esgotado'; acao(c, 'esgotado'); }
       else if (n === nAtual) {
