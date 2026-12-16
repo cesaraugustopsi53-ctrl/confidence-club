@@ -27,8 +27,7 @@
     eventoFim: '2026-12-17T21:00:00-03:00',
     lotes: [
       { n: 1, valor: 37.00,  vista: 'R$ 37,00', parc: '12x R$ 3,82', fim: '2026-12-10T23:59:59-03:00', abre: null },
-      { n: 2, valor: 59,     vista: 'R$ 59'   , parc: '12x de R$ 6,10',            fim: '2026-12-14T23:59:59-03:00', abre: '11/12' },
-      { n: 3, valor: 79.90,  vista: 'R$ 79,90', parc: null,            fim: '2026-12-17T19:00:00-03:00', abre: '15/12' }
+      { n: 2, valor: 59,     vista: 'R$ 59'   , parc: '12x de R$ 6,10',            fim: '2026-12-17T19:00:00-03:00', abre: '11/12' }
     ]
   };
   window.MF.atual = (function () {
@@ -224,8 +223,8 @@
   <div class="wrap">
     <div class="center">
       <p class="overline">Ingressos</p>
-      <h2 data-titulo-ingressos>Garanta seu ingresso <em>antes do preço subir</em></h2>
-      <p class="lead lead-light">Ao vivo · 2 horas · <span data-info="DATA_EVENTO">17 de dezembro, às 19h</span><br>🎁 + 2 bônus exclusivos · O valor sobe a cada virada de lote.</p>
+      <h2 data-titulo-ingressos>Garanta seu ingresso</h2>
+      <p class="lead lead-light">Ao vivo · 2 horas · <span data-info="DATA_EVENTO">17 de dezembro, às 19h</span><br>🎁 + 2 bônus exclusivos.</p>
     </div>
     <div class="lotes" data-lotes>
       <article class="lote is-encerrado" data-lote="1">
@@ -235,17 +234,11 @@
         <span class="lote-selo">Esgotado</span>
       </article>
       <article class="lote is-atual" data-lote="2">
-        <p class="lote-status">Disponível até 14/12</p>
+        <p class="lote-status">Disponível agora</p>
         <p class="lote-nome">2º lote</p>
         <p class="lote-preco"><small>R$</small>59</p>
         <p class="lote-parc">ou 12x de R$ 6,10 no cartão</p>
         <a href="https://checkout.thebank.com.br/pt-BR/7535323583293251584" class="btn" data-checkout>Quero meu ingresso</a>
-      </article>
-      <article class="lote is-breve" data-lote="3">
-        <p class="lote-status">Em breve · abre 15/12</p>
-        <p class="lote-nome">3º lote</p>
-        <p class="lote-preco"><small>R$</small>79,90</p>
-        <span class="lote-selo">Em breve</span>
       </article>
     </div>
   </div>
