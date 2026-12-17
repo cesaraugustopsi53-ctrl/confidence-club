@@ -426,3 +426,6 @@ footer a { color: var(--gold-2); text-decoration: none; }
 /* Vagas encerradas (17/12): botão vira aviso, sem clique */
 .btn.btn-encerrado { cursor: default; opacity: .6; box-shadow: none; pointer-events: none; }
 .btn.btn-encerrado:hover { transform: none; box-shadow: none; }
+
+/* Vagas encerradas em destaque (17/12) */
+.encerrado-grande { font-family: var(--serif); font-size: clamp(2.6rem, 11vw, 4.8rem); line-height: 1.05; color: var(--gold); text-transform: uppercase; letter-spacing: .02em; margin: 8px 0 10px; }
