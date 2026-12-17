@@ -21,6 +21,7 @@
   // A virada é automática pela data (horário de Brasília, -03:00).
   window.MF = {
     checkout: 'https://checkout.thebank.com.br/pt-BR/7535323583293251584',
+    vendasEncerradas: true, // vagas encerradas em 17/12 às 19h: nenhum botão leva ao checkout
     dataTexto: 'Ao vivo, quinta, 17/12, às 19h.',
     dataCurta: 'quinta, 17/12',
     evento: '2026-12-17T19:00:00-03:00',
@@ -51,7 +52,7 @@
 
   <link rel="preload" href="fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=31">
+  <link rel="stylesheet" href="style.css?v=32">
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 
 <!-- VK Metrics -->
@@ -69,7 +70,7 @@
 <body>
 
 <div class="urgencia" data-urg>
-  <span data-urg-msg>O preço sobe em 15/12</span>
+  <span data-urg-msg>Vagas encerradas</span>
   <span class="urg-timer" data-urg-timer></span>
 </div>
 
@@ -82,8 +83,8 @@
   </div>
 
   <div class="wrap center hero-cta">
-    <a href="https://checkout.thebank.com.br/pt-BR/7535323583293251584" class="btn" data-checkout>Quero manifestar</a>
-    <p class="hero-price" data-preco-linha><strong>R$59</strong></p>
+    <span class="btn btn-encerrado" aria-disabled="true">Vagas encerradas</span>
+    <p class="hero-price" data-preco-linha>As inscrições para o Manifeste 2027 foram encerradas.</p>
     <figure class="hero-thais">
       <img src="img/w/paris-louvre-360.webp" srcset="img/w/paris-louvre-360.webp 360w, img/w/paris-louvre-720.webp 720w" sizes="220px" width="720" height="960" alt="Thais Ayumi em Paris" decoding="async">
       <figcaption>Com Thais Ayumi</figcaption>
@@ -223,7 +224,7 @@
   <div class="wrap">
     <div class="center">
       <p class="overline">Ingressos</p>
-      <h2 data-titulo-ingressos>Garanta seu ingresso</h2>
+      <h2 data-titulo-ingressos>Vagas encerradas</h2>
       <p class="lead lead-light">Ao vivo · 2 horas · <span data-info="DATA_EVENTO">17 de dezembro, às 19h</span><br>🎁 + 2 bônus exclusivos.</p>
     </div>
     <div class="lotes" data-lotes>
@@ -233,12 +234,11 @@
         <p class="lote-preco"><small>R$</small>37</p>
         <span class="lote-selo">Esgotado</span>
       </article>
-      <article class="lote is-atual" data-lote="2">
-        <p class="lote-status">Disponível agora</p>
+      <article class="lote is-encerrado" data-lote="2">
+        <p class="lote-status">Esgotado</p>
         <p class="lote-nome">2º lote</p>
         <p class="lote-preco"><small>R$</small>59</p>
-        <p class="lote-parc">ou 12x de R$ 6,10 no cartão</p>
-        <a href="https://checkout.thebank.com.br/pt-BR/7535323583293251584" class="btn" data-checkout>Quero meu ingresso</a>
+        <span class="lote-selo">Esgotado</span>
       </article>
     </div>
   </div>
@@ -284,8 +284,8 @@
   <div class="wrap center">
     <p class="overline">Manifeste 2027</p>
     <h2>O ano que você deseja começa na decisão que você toma <em>hoje</em>.</h2>
-    <a href="https://checkout.thebank.com.br/pt-BR/7535323583293251584" class="btn" data-checkout>Sim, 2027 é o meu ano</a>
-    <p class="hero-price" data-preco-linha><strong>R$59</strong></p>
+    <span class="btn btn-encerrado" aria-disabled="true">Vagas encerradas</span>
+    <p class="hero-price" data-preco-linha>As inscrições para o Manifeste 2027 foram encerradas.</p>
   </div>
 </section>
 
@@ -293,7 +293,6 @@
   <p>Thais Ayumi · <a href="../">thaisayumi.com.br</a></p>
 </footer>
 
-<a href="https://checkout.thebank.com.br/pt-BR/7535323583293251584" class="sticky" data-checkout data-preco-sticky hidden>Quero manifestar 2027</a>
 
 <script>
   // Botão fixo do rodapé só aparece depois que o botão do topo sai da tela (nunca dois botões juntos)
@@ -306,7 +305,7 @@
     }).observe(topo);
   })();
 </script>
-<script src="lotes.js?v=13" defer></script>
+<script src="lotes.js?v=14" defer></script>
 <script src="avisos.js?v=2" defer></script>
 
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1177174041321715&amp;ev=PageView&amp;noscript=1" alt=""></noscript>

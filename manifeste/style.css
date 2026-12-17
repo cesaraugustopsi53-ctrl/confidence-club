@@ -422,3 +422,7 @@ footer a { color: var(--gold-2); text-decoration: none; }
 
 /* 12/12: parcelado do lote à venda, colado no preço */
 .lote .lote-parc { margin: -18px 0 24px; font-size: .95rem; font-weight: 600; color: rgba(244, 236, 225, .85); }
+
+/* Vagas encerradas (17/12): botão vira aviso, sem clique */
+.btn.btn-encerrado { cursor: default; opacity: .6; box-shadow: none; pointer-events: none; }
+.btn.btn-encerrado:hover { transform: none; box-shadow: none; }
