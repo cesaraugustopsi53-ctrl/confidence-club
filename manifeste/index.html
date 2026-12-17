@@ -21,6 +21,7 @@
   // A virada é automática pela data (horário de Brasília, -03:00).
   window.MF = {
     checkout: 'https://checkout.thebank.com.br/pt-BR/7535323583293251584',
+    gravacao: 'https://checkout.thebank.com.br/pt-BR/7535336445597499392', // depois das 19h de 17/12 a página vende a gravação (R$47) com os bônus
     vendasEncerradas: true, // vagas encerradas em 17/12 às 19h: nenhum botão leva ao checkout
     dataTexto: 'Ao vivo, quinta, 17/12, às 19h.',
     dataCurta: 'quinta, 17/12',
@@ -52,7 +53,7 @@
 
   <link rel="preload" href="fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=32">
+  <link rel="stylesheet" href="style.css?v=33">
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 
 <!-- VK Metrics -->
@@ -70,7 +71,7 @@
 <body>
 
 <div class="urgencia" data-urg>
-  <span data-urg-msg>Vagas encerradas</span>
+  <span data-urg-msg>Vagas do ao vivo encerradas · gravação disponível</span>
   <span class="urg-timer" data-urg-timer></span>
 </div>
 
@@ -83,8 +84,8 @@
   </div>
 
   <div class="wrap center hero-cta">
-    <span class="btn btn-encerrado" aria-disabled="true">Vagas encerradas</span>
-    <p class="hero-price" data-preco-linha>As inscrições para o Manifeste 2027 foram encerradas.</p>
+    <a href="https://checkout.thebank.com.br/pt-BR/7535336445597499392" class="btn" data-gravacao>Quero a gravação + bônus</a>
+    <p class="hero-price" data-preco-linha>As vagas para o ao vivo foram encerradas. Garanta a gravação + bônus por R$47.</p>
     <figure class="hero-thais">
       <img src="img/w/paris-louvre-360.webp" srcset="img/w/paris-louvre-360.webp 360w, img/w/paris-louvre-720.webp 720w" sizes="220px" width="720" height="960" alt="Thais Ayumi em Paris" decoding="async">
       <figcaption>Com Thais Ayumi</figcaption>
@@ -203,7 +204,7 @@
   <div class="wrap">
     <div class="center">
       <p class="overline overline-rose">Bônus exclusivos</p>
-      <h2>Garantindo seu ingresso, você ainda <em>leva de presente</em></h2>
+      <h2>Comprando a gravação, você também <em>recebe os bônus</em></h2>
     </div>
     <div class="bonus-grid">
       <article class="bonus-card">
@@ -224,8 +225,8 @@
   <div class="wrap">
     <div class="center">
       <p class="overline">Ingressos</p>
-      <h2 data-titulo-ingressos>Vagas encerradas</h2>
-      <p class="lead lead-light">Ao vivo · 2 horas · <span data-info="DATA_EVENTO">17 de dezembro, às 19h</span><br>🎁 + 2 bônus exclusivos.</p>
+      <h2 data-titulo-ingressos>Vagas do ao vivo encerradas</h2>
+      <p class="lead lead-light">O encontro ao vivo já está com as vagas encerradas, mas você ainda pode ter acesso à gravação completa.<br>🎁 Comprando a gravação, você também recebe os 2 bônus exclusivos do Manifeste.</p>
     </div>
     <div class="lotes" data-lotes>
       <article class="lote is-encerrado" data-lote="1">
@@ -239,6 +240,12 @@
         <p class="lote-nome">2º lote</p>
         <p class="lote-preco"><small>R$</small>59</p>
         <span class="lote-selo">Esgotado</span>
+      </article>
+      <article class="lote is-atual lote-gravacao">
+        <p class="lote-status">Disponível agora</p>
+        <p class="lote-nome">Gravação + bônus</p>
+        <p class="lote-preco"><small>R$</small>47</p>
+        <a href="https://checkout.thebank.com.br/pt-BR/7535336445597499392" class="btn" data-gravacao>Quero a gravação</a>
       </article>
     </div>
   </div>
@@ -284,8 +291,8 @@
   <div class="wrap center">
     <p class="overline">Manifeste 2027</p>
     <h2>O ano que você deseja começa na decisão que você toma <em>hoje</em>.</h2>
-    <span class="btn btn-encerrado" aria-disabled="true">Vagas encerradas</span>
-    <p class="hero-price" data-preco-linha>As inscrições para o Manifeste 2027 foram encerradas.</p>
+    <a href="https://checkout.thebank.com.br/pt-BR/7535336445597499392" class="btn" data-gravacao>Quero a gravação + bônus</a>
+    <p class="hero-price" data-preco-linha>As vagas para o ao vivo foram encerradas. Garanta a gravação + bônus por R$47.</p>
   </div>
 </section>
 
@@ -305,7 +312,7 @@
     }).observe(topo);
   })();
 </script>
-<script src="lotes.js?v=14" defer></script>
+<script src="lotes.js?v=15" defer></script>
 <script src="avisos.js?v=2" defer></script>
 
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1177174041321715&amp;ev=PageView&amp;noscript=1" alt=""></noscript>
@@ -323,13 +330,14 @@
         return url.toString();
       } catch (err) { return href; }
     }
-    document.querySelectorAll('a[data-checkout]').forEach(function (a) { a.href = comParametros(a.href); });
+    document.querySelectorAll('a[data-checkout], a[data-gravacao]').forEach(function (a) { a.href = comParametros(a.href); });
     document.addEventListener('click', function (e) {
-      var a = e.target.closest && e.target.closest('a[data-checkout]');
+      var a = e.target.closest && e.target.closest('a[data-checkout], a[data-gravacao]');
       if (!a) return;
       (function () {
         var href = comParametros(a.href);
-        try { if (window.fbq) fbq('track', 'InitiateCheckout', window.MANIFESTE_PARAMS); } catch (err) { console.warn('pixel', err); }
+        var params = a.hasAttribute('data-gravacao') ? { value: 47, currency: 'BRL', content_ids: ['manifeste-2027-gravacao'], content_type: 'product', content_name: 'Manifeste 2027 · gravação' } : window.MANIFESTE_PARAMS;
+        try { if (window.fbq) fbq('track', 'InitiateCheckout', params); } catch (err) { console.warn('pixel', err); }
         if (e.metaKey || e.ctrlKey || e.shiftKey || a.target === '_blank') return;
         e.preventDefault();
         setTimeout(function () { window.location.href = href; }, NAV_DELAY_MS);

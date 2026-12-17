@@ -98,7 +98,7 @@
     });
 
     var titulo = document.querySelector('[data-titulo-ingressos]');
-    if (titulo && f.tipo !== 'venda') titulo.textContent = 'Vagas encerradas';
+    if (titulo && f.tipo !== 'venda') titulo.textContent = 'Vagas do ao vivo encerradas';
     if (titulo && f.tipo === 'venda' && !f.prox) titulo.innerHTML = 'Último lote: <em>garanta seu ingresso</em>';
 
     var linhas = document.querySelectorAll('[data-preco-linha]');
@@ -111,7 +111,7 @@
         window.MANIFESTE_PARAMS.content_name = 'Manifeste 2027 · ' + f.lote.n + 'º lote';
       }
     } else {
-      linhas.forEach(function (p) { p.textContent = 'As inscrições para o Manifeste 2027 foram encerradas.'; });
+      linhas.forEach(function (p) { p.innerHTML = 'As vagas para o ao vivo foram encerradas. Garanta a gravação + bônus por R$47.'; });
       // Evento começou: venda encerrada, some com todos os botões de compra (inclusive a barra fixa)
       document.querySelectorAll('a[data-checkout]').forEach(function (a) { a.style.setProperty('display', 'none', 'important'); });
     }
@@ -132,8 +132,8 @@
     var faltam = diasAte(t, f.evento);
     barra.classList.toggle('is-final', f.tipo !== 'venda' || f.lote.n === MF.lotes.length || faltam <= 1);
 
-    if (f.tipo === 'encerrado') { msg.textContent = 'Vagas encerradas'; timer.textContent = ''; return; }
-    if (f.tipo === 'aovivo') { msg.textContent = 'Vagas encerradas'; timer.textContent = ''; return; }
+    if (f.tipo === 'encerrado') { msg.textContent = 'Vagas do ao vivo encerradas · gravação disponível'; timer.textContent = ''; return; }
+    if (f.tipo === 'aovivo') { msg.textContent = 'Vagas do ao vivo encerradas · gravação disponível'; timer.textContent = ''; return; }
 
     timer.textContent = '';
     msg.textContent = f.prox
