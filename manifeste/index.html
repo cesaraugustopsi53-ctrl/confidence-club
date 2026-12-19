@@ -10,51 +10,32 @@
   n.callMethod.apply(n,arguments):n.queue.push(arguments)};
   if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
   n.queue=[];
-  // O fbevents.js entra logo depois que o conteúdo aparece na tela (primeira pintura), ou em no máximo 2,5s.
-  // O PageView/ViewContent já ficam na fila (fbq abaixo) e são enviados assim que o script chega.
   var feito=0,carregar=function(){if(feito)return;feito=1;t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)};
   try{new PerformanceObserver(function(l){l.getEntries().forEach(function(x){if(x.name==='first-contentful-paint')setTimeout(carregar,50)})}).observe({type:'paint',buffered:true})}catch(_){f.addEventListener('load',carregar)}
   setTimeout(carregar,2500)}(window, document,'script',
   'https://connect.facebook.net/en_US/fbevents.js');
   fbq('init', '1177174041321715');
-  // CONFIGURAÇÃO ÚNICA de lotes e preços: barra do topo, cards, linhas de preço e pixel leem daqui.
-  // A virada é automática pela data (horário de Brasília, -03:00).
+  // VERSÃO PERPÉTUA (gravado). Preço e link do checkout ficam só aqui.
   window.MF = {
-    checkout: 'https://checkout.thebank.com.br/pt-BR/7535323583293251584',
-    vendasEncerradas: true, // vagas encerradas em 17/12 às 19h: nenhum botão leva ao checkout
-    dataTexto: 'Ao vivo, quinta, 17/12, às 19h.',
-    dataCurta: 'quinta, 17/12',
-    evento: '2026-12-17T19:00:00-03:00',
-    eventoFim: '2026-12-17T21:00:00-03:00',
-    lotes: [
-      { n: 1, valor: 37.00,  vista: 'R$ 37,00', parc: '12x R$ 3,82', fim: '2026-12-10T23:59:59-03:00', abre: null },
-      { n: 2, valor: 59,     vista: 'R$ 59'   , parc: '12x de R$ 6,10',            fim: '2026-12-17T19:00:00-03:00', abre: '11/12' }
-    ]
+    checkout: '', // TODO: link do checkout da oferta de R$79 (ainda não criado)
+    valor: 79
   };
-  window.MF.atual = (function () {
-    var agora = Date.now();
-    for (var i = 0; i < window.MF.lotes.length; i++) if (agora < Date.parse(window.MF.lotes[i].fim)) return window.MF.lotes[i];
-    return window.MF.lotes[window.MF.lotes.length - 1];
-  })();
-  window.MANIFESTE_PARAMS = { value: window.MF.atual.valor, currency: 'BRL', content_ids: ['manifeste-2027'], content_type: 'product', content_name: 'Manifeste 2027 · ' + window.MF.atual.n + 'º lote' };
+  window.MANIFESTE_PARAMS = { value: window.MF.valor, currency: 'BRL', content_ids: ['manifeste-2027-perpetuo'], content_type: 'product', content_name: 'Manifeste 2027 · perpétuo' };
   fbq('track', 'PageView');
   fbq('track', 'ViewContent', window.MANIFESTE_PARAMS);
   </script>
   <title>Manifeste 2027 | Thais Ayumi</title>
-
-  <meta name="description" content="Manifeste 2027. Workshop ao vivo de 2 horas com Thais Ayumi: você se transforma na mulher que atrai tudo que colocar no seu mapa dos sonhos.">
+  <meta name="description" content="Manifeste 2027 com Thais Ayumi: o workshop completo gravado para criar o seu mapa dos sonhos, mais o desafio de 21 dias para construir a identidade da mulher que vive ele. R$79.">
   <meta property="og:title" content="Manifeste 2027 | Thais Ayumi">
-  <meta property="og:description" content="Em 2 horas ao vivo, você se transforma na mulher que atrai tudo que colocar no seu mapa dos sonhos. Quinta, 17/12, às 19h.">
+  <meta property="og:description" content="Em 2 horas você cria o seu mapa dos sonhos. Em 21 dias, se torna a mulher que vive ele.">
   <meta property="og:image" content="https://thaisayumi.com.br/manifeste/img/roma-coliseu.jpg">
   <meta property="og:url" content="https://thaisayumi.com.br/manifeste/">
   <meta property="og:type" content="website">
   <meta name="theme-color" content="#2A0509">
-
   <link rel="preload" href="fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=34">
+  <link rel="stylesheet" href="style.css?v=35">
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-
 <!-- VK Metrics -->
 <script>
 !function(w,d,c){
@@ -69,21 +50,16 @@
 </head>
 <body>
 
-<div class="urgencia" data-urg>
-  <span data-urg-msg>Vagas encerradas</span>
-  <span class="urg-timer" data-urg-timer></span>
-</div>
-
 <section class="hero">
   <div class="hero-glow" aria-hidden="true"></div>
   <div class="wrap center hero-head">
-    <h1 class="hero-promessa">Em 2 horas você vai criar o seu mapa dos sonhos e se transformar na <em>mulher que atrai 100%</em> do que deseja.</h1>
-    <p class="hero-sub">2027 vai ser o melhor ano da sua vida!</p>
+    <p class="hero-data">Manifeste 2027 · <strong>com Thais Ayumi</strong></p>
+    <h1 class="hero-promessa">Em 2 horas você cria o seu mapa dos sonhos. Em 21 dias, se torna a <em>mulher que vive ele</em>.</h1>
+    <p class="hero-sub">O workshop completo do Manifeste 2027, gravado, mais o desafio de 21 dias para construir a identidade da mulher que realiza. Você começa hoje, no seu tempo.</p>
   </div>
-
   <div class="wrap center hero-cta">
-    <p class="encerrado-grande">Vagas encerradas</p>
-    <p class="hero-price" data-preco-linha>As inscrições para o Manifeste 2027 foram encerradas.</p>
+    <a class="btn" data-checkout href="#oferta">Quero começar por R$79</a>
+    <p class="hero-price">Acesso pelo seu e-mail logo depois da compra. Assista quantas vezes quiser.</p>
     <figure class="hero-thais">
       <img src="img/w/paris-louvre-360.webp" srcset="img/w/paris-louvre-360.webp 360w, img/w/paris-louvre-720.webp 720w" sizes="220px" width="720" height="960" alt="Thais Ayumi em Paris" decoding="async">
       <figcaption>Com Thais Ayumi</figcaption>
@@ -116,7 +92,7 @@
       </div>
     </div>
 
-    <p class="prova-fecho center">Agora vou te ensinar o caminho.</p>
+    <p class="prova-fecho center">No Manifeste eu te ensino o caminho que eu fiz.</p>
   </div>
 </section>
 
@@ -124,7 +100,7 @@
   <div class="wrap reconhece">
     <div class="center">
       <p class="overline overline-rose">Você se reconhece?</p>
-      <h2>Se alguma dessas frases é sua, <em>este workshop é pra você</em>.</h2>
+      <h2>Se alguma dessas frases é sua, <em>o Manifeste foi feito pra você</em>.</h2>
     </div>
     <ul class="dores">
       <li>Você já fez mapa dos sonhos antes, colou as imagens, visualizou, e nada saiu do papel.</li>
@@ -136,13 +112,11 @@
   </div>
 </section>
 
-<!-- Seção "O que vamos fazer juntas na quinta" removida até a Thais mandar os 4 itens. -->
-
 <section class="sec sec-ink problema problema-curto" id="problema">
   <div class="wrap">
     <h2>O problema nunca foi o seu mapa. <em>Foi a mulher que olhava para ele.</em></h2>
     <p class="problema-forte">Mapa nenhum atrai. Quem atrai é a mulher.</p>
-    <p class="problema-txt">Fazer o mapa é a menor parte. Eu vou te ensinar a se transformar na mulher que atrai, sustenta e recebe tudo que colocar nele.</p>
+    <p class="problema-txt">Muita gente define o que quer e não decide. Ou decide e não sustenta. E sustentar vem da identidade, da autoestima e do merecimento. Por isso o Manifeste tem duas partes: o workshop, onde você cria o mapa, e o desafio de 21 dias, onde você se torna a mulher que sustenta tudo que colocou nele.</p>
   </div>
 </section>
 
@@ -154,13 +128,81 @@
     <div>
       <p class="overline overline-rose">Método Mulher Abundante</p>
       <h2>Identidade, leveza e atração.</h2>
-      <p class="lead">Os três pilares, em 2 horas ao vivo comigo.</p>
+      <p class="lead">Os três pilares do workshop, que você assiste quando quiser, com o caderno aberto do lado.</p>
       <ol class="pilares">
         <li><span class="pilar-n">01</span><div><h3>Identidade</h3><p>Como se transformar nessa mulher, com autoestima, confiança e construção interior. Pra você não só atrair, mas sustentar tudo que conquistar.</p></div></li>
         <li><span class="pilar-n">02</span><div><h3>Leveza</h3><p>Como fazer isso de forma leve, usando a sua energia feminina e o poder da manifestação, sem forçar, sem cobrança, sem espera.</p></div></li>
-        <li><span class="pilar-n">03</span><div><h3>Atração</h3><p>Como atrair tudo aquilo que você sonha e coloca no papel. Você monta o seu mapa dos sonhos ao vivo.</p></div></li>
+        <li><span class="pilar-n">03</span><div><h3>Atração</h3><p>Como atrair aquilo que você sonha e coloca no papel. Você monta o seu mapa dos sonhos junto comigo, passo a passo.</p></div></li>
       </ol>
     </div>
+  </div>
+</section>
+
+<section class="sec sec-cream" id="recebe">
+  <div class="wrap">
+    <div class="center">
+      <p class="overline overline-rose">O que você recebe</p>
+      <h2>Tudo que você precisa pra sair do papel <em>e entrar na vida</em>.</h2>
+    </div>
+    <ol class="stack">
+      <li>
+        <span class="stack-n">01</span>
+        <div>
+          <h3>Workshop Manifeste 2027 completo</h3>
+          <p>As 2 horas do encontro, do jeito que aconteceram. Você assiste, pausa pra fazer cada exercício e volta quantas vezes quiser.</p>
+        </div>
+      </li>
+      <li>
+        <span class="stack-n">02</span>
+        <div>
+          <h3>Caderno de atividades</h3>
+          <p>19 páginas e 11 atividades pra fazer à mão: a roda da vida, as suas prioridades de 2027, meta, sentimento e imagem, a troca das frases que te puxam pra baixo, definir, decidir e sustentar, e a montagem do seu mapa.</p>
+        </div>
+      </li>
+      <li>
+        <span class="stack-n">03</span>
+        <div>
+          <h3>A sua persona de 2027</h3>
+          <p>Você desenha a mulher do seu mapa por inteiro: como ela se veste, fala, gasta, descansa e decide. E começa a agir como ela antes de tudo acontecer.</p>
+        </div>
+      </li>
+      <li>
+        <span class="stack-n">04</span>
+        <div>
+          <h3>PDF da aula</h3>
+          <p>Os pontos principais do encontro organizados pra você reler sempre que sentir que está voltando pro padrão antigo.</p>
+        </div>
+      </li>
+    </ol>
+
+    <div class="bonus-grid">
+      <article class="bonus-card bonus-destaque">
+        <p class="bonus-tag">Bônus 1 · Desafio de 21 dias</p>
+        <h3>Desbloqueando sua Identidade de Sucesso</h3>
+        <p>Três semanas, um tema por semana: identidade, capacidade e merecimento. Um passo por dia pra você construir, na prática, a mulher que realiza o que deseja.</p>
+      </article>
+      <article class="bonus-card">
+        <p class="bonus-tag">Bônus 2</p>
+        <h3>O Poder do Subconsciente</h3>
+        <p>Os insights que eu tive lendo esse livro e como você pode usar a força do seu subconsciente a favor dos seus sonhos.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-paper" id="roteiro">
+  <div class="wrap">
+    <div class="center">
+      <p class="overline overline-rose">Como funciona</p>
+      <h2>Do primeiro dia <em>ao ano inteiro</em>.</h2>
+    </div>
+    <ol class="roteiro">
+      <li><p class="rot-tag">Hoje</p><h3>O seu mapa pronto</h3><p>Você recebe o acesso, assiste o workshop com o caderno aberto e termina o encontro com o seu mapa dos sonhos montado.</p></li>
+      <li><p class="rot-tag">Semana 1</p><h3>Identidade</h3><p>Você começa a se tornar a mulher do mapa, um dia de cada vez.</p></li>
+      <li><p class="rot-tag">Semana 2</p><h3>Capacidade</h3><p>Você para de duvidar do que consegue e passa a agir como quem consegue.</p></li>
+      <li><p class="rot-tag">Semana 3</p><h3>Merecimento</h3><p>Você aprende a receber, e sustentar, o que pediu.</p></li>
+      <li><p class="rot-tag">O ano todo</p><h3>O caderno como lembrete</h3><p>O mapa fica onde você vê todo dia e o caderno vira o seu lembrete de quem você decidiu se tornar.</p></li>
+    </ol>
   </div>
 </section>
 
@@ -176,74 +218,31 @@
     </div>
 </section>
 
-<!-- FORA DA NOVA ORDEM (pedido de 11/12). Textos guardados aqui caso o César queira de volta:
-<section class="sec sec-ink problema">
-  <div class="hero-glow" aria-hidden="true"></div>
-  <div class="wrap">
-    <h2>O problema nunca foi o seu mapa. <em>Foi a mulher que olhava para ele.</em></h2>
-    <div class="problema-txt">
-      <p>Um quadro bonito, cheio de imagem do Pinterest, não realiza nada. E você é a prova. Quantos mapas você já fez que não deram em nada?</p>
-      <p class="problema-forte">Mapa nenhum atrai. Quem atrai é a mulher. A sua autoestima, a sua autoconfiança e a sua mentalidade decidem o que você recebe da vida.</p>
-      <p>Por isso o Manifeste 2027 não é uma oficina de montar mapa. Fazer o mapa é a menor parte. Eu vou te ensinar a fazer o mapa se tornar realidade, se transformando na mulher que atrai, sustenta e recebe tudo que colocar nele.</p>
-    </div>
-  </div>
-</section>
-<section class="sec sec-ink virada">
-  <div class="wrap">
-    <h2>Chega de assistir outras pessoas vivendo a vida que você deseja.</h2>
-    <p class="virada-gold">Está na hora de manifestar a sua.</p>
-  </div>
-</section>
--->
 
-<!-- ESPAÇO PREPARADO: prova social (depoimentos reais de alunas). Aguardando conteúdo da Thais, não inventar. -->
+<!-- ESPAÇO PREPARADO: depoimentos reais das alunas do Manifeste ao vivo (17/12). Aguardando prints da Thais, não inventar. -->
 
-<section class="sec sec-cream" id="bonus" hidden>
+<section class="sec sec-wine" id="oferta">
   <div class="wrap">
     <div class="center">
-      <p class="overline overline-rose">Bônus exclusivos</p>
-      <h2>Garantindo seu ingresso, você ainda <em>leva de presente</em></h2>
+      <p class="overline">Manifeste 2027</p>
+      <h2>Comece hoje. <em>No seu tempo.</em></h2>
     </div>
-    <div class="bonus-grid">
-      <article class="bonus-card">
-        <p class="bonus-tag">🎁 Bônus 1 · Desafio de 21 dias</p>
-        <h3>Desbloqueando sua Identidade de Sucesso</h3>
-        <p>Um desafio de 21 dias para você colocar em prática, um dia de cada vez, a identidade da mulher que realiza o que deseja.</p>
-      </article>
-      <article class="bonus-card">
-        <p class="bonus-tag">🎁 Bônus 2</p>
-        <h3>O Poder do Subconsciente</h3>
-        <p>Os insights que eu tive lendo esse livro e como você pode usar a força do seu subconsciente a favor dos seus sonhos.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="sec sec-wine" id="ingressos">
-  <div class="wrap">
-    <div class="center">
-      <p class="overline">Ingressos</p>
-      <h2 data-titulo-ingressos>Vagas encerradas</h2>
-      <p class="lead lead-light">As inscrições para o Manifeste 2027 foram encerradas.</p>
-    </div>
-    <div class="lotes" data-lotes>
-      <article class="lote is-encerrado" data-lote="1">
-        <p class="lote-status">Esgotado</p>
-        <p class="lote-nome">1º lote</p>
-        <p class="lote-preco"><small>R$</small>37</p>
-        <span class="lote-selo">Esgotado</span>
-      </article>
-      <article class="lote is-encerrado" data-lote="2">
-        <p class="lote-status">Esgotado</p>
-        <p class="lote-nome">2º lote</p>
-        <p class="lote-preco"><small>R$</small>59</p>
-        <span class="lote-selo">Esgotado</span>
-      </article>
+    <div class="oferta-card">
+      <p class="oferta-nome">Acesso completo</p>
+      <ul class="oferta-lista">
+        <li>Workshop Manifeste 2027 completo (2 horas)</li>
+        <li>Caderno de atividades com 11 atividades</li>
+        <li>A sua persona de 2027</li>
+        <li>PDF da aula</li>
+        <li>Bônus 1: Desafio de 21 dias, Desbloqueando sua Identidade de Sucesso</li>
+        <li>Bônus 2: O Poder do Subconsciente</li>
+      </ul>
+      <p class="lote-preco"><small>R$</small>79</p>
+      <a class="btn" data-checkout href="#oferta">Quero começar agora</a>
+      <p class="oferta-nota">Pagamento único. Acesso pelo seu e-mail logo depois da compra.</p>
     </div>
   </div>
 </section>
-
-<!-- ESPAÇO PREPARADO: garantia. Aguardando a regra real (prazo/condição) da Thais, não inventar. -->
 
 <section class="sec sec-cream">
   <div class="wrap faq">
@@ -252,24 +251,24 @@
       <h2>Perguntas frequentes</h2>
     </div>
     <details>
-      <summary>Quando e onde vai acontecer o evento?</summary>
-      <p>Dia 17 de dezembro, quinta-feira, às 19h (horário de Brasília). Online e ao vivo: você assiste de casa, pelo celular ou computador. O link de acesso chega para você depois da compra.</p>
+      <summary>O workshop já aconteceu. Como eu participo?</summary>
+      <p>Você recebe a gravação completa do encontro. É o workshop inteiro, do jeito que aconteceu, pra assistir no seu tempo, pausar nos exercícios e rever quantas vezes quiser.</p>
     </details>
     <details>
       <summary>Preciso ter alguma experiência com manifestação?</summary>
-      <p>Não. O encontro foi pensado tanto para quem nunca fez um mapa dos sonhos quanto para quem já fez e não viu os sonhos saírem do papel.</p>
+      <p>Não. O Manifeste foi pensado tanto pra quem nunca fez um mapa dos sonhos quanto pra quem já fez e não viu os sonhos saírem do papel.</p>
     </details>
     <details>
-      <summary>Preciso preparar algum material?</summary>
-      <p>Tenha papel, caneta e um lugar tranquilo para estar presente durante as 2 horas. As orientações completas chegam junto com o acesso.</p>
+      <summary>O que eu preciso ter em mãos?</summary>
+      <p>O caderno impresso (ou aberto num tablet) e uma caneta de que você goste, revistas, fotos impressas ou imagens salvas no celular, uma cartolina, um quadro ou o fundo de tela do celular pro mapa, e cerca de uma hora sem interrupções.</p>
+    </details>
+    <details>
+      <summary>E se eu começar depois de janeiro?</summary>
+      <p>O mapa é pro ano inteiro. Não existe data certa pra decidir quem você vai ser. O melhor dia pra começar é o dia em que você decide.</p>
     </details>
     <details>
       <summary>Como recebo o acesso?</summary>
-      <p>O link chega no seu e-mail logo depois da compra. Confira se digitou o e-mail certo.</p>
-    </details>
-    <details>
-      <summary>Por que o preço muda?</summary>
-      <p>Os ingressos são vendidos em lotes, cada um com data para virar: o 1º lote vai até 10/12, o 2º até 14/12 e o 3º até o início do evento. A cada virada o valor sobe. Quanto antes você garantir, menos você paga.</p>
+      <p>O acesso chega no seu e-mail logo depois da compra. Confira se digitou o e-mail certo.</p>
     </details>
   </div>
 </section>
@@ -279,8 +278,7 @@
   <div class="wrap center">
     <p class="overline">Manifeste 2027</p>
     <h2>O ano que você deseja começa na decisão que você toma <em>hoje</em>.</h2>
-    <p class="encerrado-grande">Vagas encerradas</p>
-    <p class="hero-price" data-preco-linha>As inscrições para o Manifeste 2027 foram encerradas.</p>
+    <a class="btn" data-checkout href="#oferta">Quero o Manifeste por R$79</a>
   </div>
 </section>
 
@@ -288,29 +286,28 @@
   <p>Thais Ayumi · <a href="../">thaisayumi.com.br</a></p>
 </footer>
 
+<a class="sticky" data-checkout href="#oferta" hidden>Quero começar por R$79</a>
 
 <script>
-  // Botão fixo do rodapé só aparece depois que o botão do topo sai da tela (nunca dois botões juntos)
+  // Botão fixo só aparece depois que o botão do topo sai da tela e some quando a oferta está visível
   (function () {
-    var fixo = document.querySelector('.sticky'), topo = document.querySelector('.hero .btn');
-    if (!fixo || !topo || !('IntersectionObserver' in window)) { if (fixo) fixo.hidden = false; return; }
-    new IntersectionObserver(function (e) {
-      var passou = !e[0].isIntersecting && e[0].boundingClientRect.top < 0;
-      fixo.hidden = !passou;
-    }).observe(topo);
+    var fixo = document.querySelector('.sticky'), topo = document.querySelector('.hero .btn'), oferta = document.getElementById('oferta');
+    if (!fixo || !topo || !('IntersectionObserver' in window)) return;
+    var passouTopo = false, vendoOferta = false;
+    function atualiza() { fixo.hidden = !passouTopo || vendoOferta; fixo.style.display = fixo.hidden ? 'none' : 'block'; }
+    new IntersectionObserver(function (e) { passouTopo = !e[0].isIntersecting && e[0].boundingClientRect.top < 0; atualiza(); }).observe(topo);
+    new IntersectionObserver(function (e) { vendoOferta = e[0].isIntersecting; atualiza(); }).observe(oferta);
   })();
 </script>
-<script src="lotes.js?v=16" defer></script>
-<script src="avisos.js?v=2" defer></script>
 
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1177174041321715&amp;ev=PageView&amp;noscript=1" alt=""></noscript>
 
 <script>
   (function () {
     var NAV_DELAY_MS = 250;
-    var REPASSAR = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid'];
+    var REPASSAR = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid', 'vk_source', 'vk_ad_id'];
     var daPagina = new URLSearchParams(location.search);
-    // Leva os parâmetros do anúncio para o checkout (também nos botões criados depois pelo lotes.js)
+    var CHECKOUT = window.MF.checkout;
     function comParametros(href) {
       try {
         var url = new URL(href);
@@ -318,18 +315,15 @@
         return url.toString();
       } catch (err) { return href; }
     }
-    document.querySelectorAll('a[data-checkout], a[data-gravacao]').forEach(function (a) { a.href = comParametros(a.href); });
+    if (CHECKOUT) document.querySelectorAll('a[data-checkout]').forEach(function (a) { a.href = comParametros(CHECKOUT); });
     document.addEventListener('click', function (e) {
-      var a = e.target.closest && e.target.closest('a[data-checkout], a[data-gravacao]');
-      if (!a) return;
-      (function () {
-        var href = comParametros(a.href);
-        var params = a.hasAttribute('data-gravacao') ? { value: 47, currency: 'BRL', content_ids: ['manifeste-2027-gravacao'], content_type: 'product', content_name: 'Manifeste 2027 · gravação' } : window.MANIFESTE_PARAMS;
-        try { if (window.fbq) fbq('track', 'InitiateCheckout', params); } catch (err) { console.warn('pixel', err); }
-        if (e.metaKey || e.ctrlKey || e.shiftKey || a.target === '_blank') return;
-        e.preventDefault();
-        setTimeout(function () { window.location.href = href; }, NAV_DELAY_MS);
-      })();
+      var a = e.target.closest && e.target.closest('a[data-checkout]');
+      if (!a || !CHECKOUT) return;
+      try { if (window.fbq) fbq('track', 'InitiateCheckout', window.MANIFESTE_PARAMS); } catch (err) {}
+      if (e.metaKey || e.ctrlKey || e.shiftKey || a.target === '_blank') return;
+      e.preventDefault();
+      var href = a.href;
+      setTimeout(function () { window.location.href = href; }, NAV_DELAY_MS);
     });
   })();
 </script>
