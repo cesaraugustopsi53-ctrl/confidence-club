@@ -460,3 +460,5 @@ footer a { color: var(--gold-2); text-decoration: none; }
 .oferta-nota { margin-top: 16px; font-size: .88rem; color: rgba(244, 236, 225, .65); }
 .final .btn { margin-top: 32px; }
 @media (max-width: 760px) { .sticky:not([hidden]) { display: block; } body { padding-bottom: 0; } }
+.oferta-garantia { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line-gold); font-size: .92rem; color: rgba(244, 236, 225, .85); }
+.oferta-garantia strong { color: var(--gold); }
