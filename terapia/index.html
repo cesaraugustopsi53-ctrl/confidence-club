@@ -21,6 +21,8 @@
   --cream: #F3EADF; --gold: #C9A877; --gold-soft: #E2CDA9; --muted: #7A6460;
   --serif: 'Instrument Serif', Georgia, serif; --sans: 'Manrope', system-ui, sans-serif;
 }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { font-family: var(--sans); background: var(--cream); color: var(--ink); -webkit-font-smoothing: antialiased; line-height: 1.6; }
 img { display: block; max-width: 100%; }
@@ -81,7 +83,7 @@ footer a { color: var(--gold-soft); }
     <div>
       <h1>Terapia para a mulher que cansou de se abandonar.</h1>
       <p class="hero-sub">Psicanálise online, uma vez por semana, para entender os padrões que se repetem na sua vida e escolher diferente.</p>
-      <a class="btn" href="https://wa.me/5531987438312?text=Ol%C3%A1%2C%20Thais%21%20Vim%20pelo%20site%20e%20quero%20agendar%20a%20terapia.">Agendar pelo WhatsApp</a>
+      <a class="btn" href="#sessao">Quero agendar minha sessão</a>
     </div>
     <p class="hero-meta">Atendimento exclusivo para mulheres</p>
   </div>
@@ -94,7 +96,7 @@ footer a { color: var(--gold-soft); }
   <p>É esse o trabalho que a gente faz juntas.</p>
 </section>
 
-<section class="details">
+<section class="details" id="sessao">
   <dl>
     <div class="row"><dt>Sessão</dt><dd>Individual, 50 minutos</dd></div>
     <div class="row"><dt>Formato</dt><dd>Online, por videochamada</dd></div>
@@ -112,11 +114,11 @@ footer a { color: var(--gold-soft); }
   <p><a href="../">thaisayumi.com.br</a></p>
 </footer>
 
-<a class="btn sticky" href="https://wa.me/5531987438312?text=Ol%C3%A1%2C%20Thais%21%20Vim%20pelo%20site%20e%20quero%20agendar%20a%20terapia.">Agendar pelo WhatsApp</a>
+<a class="btn sticky" href="#sessao">Quero agendar minha sessão</a>
 
 <script>
 (function () {
-  var s = document.querySelector('.sticky'), a = document.querySelector('.hero .btn'), b = document.getElementById('cta2');
+  var s = document.querySelector('.sticky'), a = document.querySelector('.hero .btn'), b = document.getElementById('sessao');
   function vis(el) { var r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; }
   function upd() { s.classList.toggle('on', a.getBoundingClientRect().bottom < 0 && !vis(b)); }
   addEventListener('scroll', upd, { passive: true }); upd();
