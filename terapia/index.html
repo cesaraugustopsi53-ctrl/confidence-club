@@ -4,221 +4,123 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Terapia individual | Thais Ayumi</title>
-<meta name="description" content="Terapia individual online com Thais Ayumi, psicanalista. Sessões de 50 minutos, uma vez por semana, para a mulher que quer entender seus padrões e mudar a forma como vive e se relaciona.">
+<meta name="description" content="Terapia individual online com Thais Ayumi, psicanalista. Só para mulheres. Sessões de 50 minutos, R$500.">
 <meta property="og:title" content="Terapia individual | Thais Ayumi">
-<meta property="og:description" content="Sessões online de 50 minutos com Thais Ayumi, psicanalista. R$500 por sessão.">
+<meta property="og:description" content="Psicanálise online com Thais Ayumi. Atendimento só para mulheres, sessões de 50 minutos.">
 <meta property="og:image" content="https://thaisayumi.com.br/img/autoridade-thais.jpg">
+<meta name="theme-color" content="#4A0912">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="preload" as="font" type="font/woff2" href="../manifeste/fonts/instrument-serif.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="../manifeste/fonts/manrope.woff2" crossorigin>
+<link rel="preload" as="image" href="../img/autoridade-thais.jpg">
 <style>
-@font-face { font-family: 'Instrument Serif'; font-style: normal; font-weight: 400; font-display: swap; src: url(../manifeste/fonts/instrument-serif.woff2) format('woff2'); }
+@font-face { font-family: 'Instrument Serif'; font-weight: 400; font-display: swap; src: url(../manifeste/fonts/instrument-serif.woff2) format('woff2'); }
 @font-face { font-family: 'Instrument Serif'; font-style: italic; font-weight: 400; font-display: swap; src: url(../manifeste/fonts/instrument-serif-italic.woff2) format('woff2'); }
-@font-face { font-family: 'Manrope'; font-style: normal; font-weight: 400 800; font-display: swap; src: url(../manifeste/fonts/manrope.woff2) format('woff2'); }
+@font-face { font-family: 'Manrope'; font-weight: 400 800; font-display: swap; src: url(../manifeste/fonts/manrope.woff2) format('woff2'); }
 :root {
-  --ink: #2A0509; --wine: #5E0C18; --rose: #9E1B2C; --gold: #C9A877; --gold-2: #DCC39C;
-  --cream: #F4ECE1; --paper: #FBF7F1; --muted: #7A6460; --line: rgba(94,12,24,.14);
+  --wine: #4A0912; --ink: #2A0509;
+  --cream: #F3EADF; --gold: #C9A877; --gold-soft: #E2CDA9; --muted: #7A6460;
   --serif: 'Instrument Serif', Georgia, serif; --sans: 'Manrope', system-ui, sans-serif;
-  --gutter: clamp(18px, 5vw, 40px);
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
-body { font-family: var(--sans); font-size: 1.02rem; line-height: 1.65; background: var(--cream); color: var(--ink); -webkit-font-smoothing: antialiased; }
+body { font-family: var(--sans); background: var(--cream); color: var(--ink); -webkit-font-smoothing: antialiased; line-height: 1.6; }
 img { display: block; max-width: 100%; }
-.wrap { max-width: 1080px; margin: 0 auto; padding: 0 var(--gutter); }
-.narrow { max-width: 720px; }
-h1, h2 { font-family: var(--serif); font-weight: 400; line-height: 1.04; letter-spacing: -.01em; }
-h1 { font-size: clamp(2.6rem, 6.4vw, 4.6rem); }
-h2 { font-size: clamp(2rem, 4.4vw, 3.1rem); }
-h1 em, h2 em { font-style: italic; color: var(--rose); }
-.sec-wine h2 em { color: var(--gold); }
-.overline { font-size: .72rem; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--rose); margin-bottom: 18px; }
-.sec-wine .overline { color: var(--gold); }
-.lead { font-size: 1.1rem; color: var(--muted); margin-top: 22px; max-width: 32em; }
-.sec { padding: clamp(68px, 10vw, 112px) 0; }
-.sec-paper { background: var(--paper); }
-.sec-wine { background: var(--wine); color: var(--cream); }
-.btn { display: inline-block; text-decoration: none; text-align: center; background: linear-gradient(135deg, var(--gold-2), var(--gold)); color: var(--ink); font-weight: 700; font-size: .92rem; letter-spacing: .06em; text-transform: uppercase; padding: 18px 34px; border-radius: 999px; box-shadow: 0 14px 34px -14px rgba(201,168,119,.75); transition: transform .3s, box-shadow .3s; }
-.btn:hover { transform: translateY(-2px); box-shadow: 0 18px 40px -14px rgba(201,168,119,.9); }
-.note { font-size: .86rem; color: var(--muted); margin-top: 14px; }
-.sec-wine .note { color: var(--gold-2); }
+a:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
 
-/* hero */
-.hero { padding: clamp(36px, 6vw, 72px) 0 clamp(64px, 9vw, 104px); }
-.brand { font-family: var(--serif); font-size: 1.35rem; margin-bottom: clamp(36px, 6vw, 64px); }
-.hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(32px, 6vw, 72px); align-items: center; }
-.hero-photo { border-radius: 220px 220px 18px 18px; overflow: hidden; aspect-ratio: 4/5; box-shadow: 0 30px 60px -30px rgba(42,5,9,.45); }
-.hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
-.hero .btn { margin-top: 34px; }
-.facts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
-.facts span { font-size: .8rem; font-weight: 600; border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; background: var(--paper); }
+.btn {
+  display: inline-block; text-decoration: none; font-weight: 600; font-size: 1rem;
+  background: var(--gold); color: var(--ink); padding: 18px 36px; border-radius: 2px;
+  transition: background .25s;
+}
+.btn:hover { background: var(--gold-soft); }
 
-/* lista */
-.list { list-style: none; margin-top: 36px; display: grid; gap: 14px; }
-.list li { position: relative; padding: 18px 20px 18px 52px; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; }
-.list li::before { content: ''; position: absolute; left: 22px; top: 27px; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--rose); }
-.sec-paper .list li { background: var(--cream); }
-.after { font-family: var(--serif); font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.2; margin-top: 40px; }
+.hero { display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; min-height: 100svh; }
+.hero-text { background: var(--wine); color: var(--cream); padding: clamp(32px, 6vw, 80px); display: flex; flex-direction: column; justify-content: space-between; gap: 48px; }
+.name { font-family: var(--serif); font-size: 1.4rem; color: var(--gold-soft); }
+.hero h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(3rem, 6.2vw, 5.6rem); line-height: .98; letter-spacing: -.015em; max-width: 9.5em; }
+.hero-sub { margin-top: 28px; font-size: 1.05rem; color: var(--gold-soft); max-width: 27em; }
+.hero .btn { margin-top: 40px; }
+.hero-meta { font-size: .9rem; color: rgba(243,234,223,.6); }
+.hero-photo { position: relative; overflow: hidden; background: #e9ddd0; }
+.hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 42% 28%; }
 
-/* como funciona */
-.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 44px; }
-.card { background: var(--cream); border: 1px solid var(--line); border-radius: 18px; padding: 28px 24px; }
-.card .n { font-family: var(--serif); font-size: 2.2rem; color: var(--rose); line-height: 1; }
-.card h3 { font-size: 1.05rem; margin: 14px 0 8px; }
-.card p { color: var(--muted); font-size: .97rem; }
+.letter { max-width: 640px; margin: 0 auto; padding: clamp(80px, 12vw, 150px) 24px; }
+.letter p { font-family: var(--serif); font-size: clamp(1.6rem, 3.2vw, 2.25rem); line-height: 1.25; }
+.letter p + p { margin-top: 1em; }
+.letter p.soft { color: var(--muted); }
 
-/* sobre */
-.about { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(28px, 6vw, 64px); align-items: center; }
-.about-photo { border-radius: 18px; overflow: hidden; aspect-ratio: 3/4; }
-.about-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
-.about p { margin-top: 16px; }
+.details { max-width: 640px; margin: 0 auto; padding: 0 24px clamp(90px, 12vw, 150px); }
+.details dl { border-top: 1px solid var(--gold); }
+.details .row { display: grid; grid-template-columns: 9em 1fr; gap: 16px; padding: 20px 0; border-bottom: 1px solid rgba(201,168,119,.55); }
+.details dt { color: var(--muted); font-size: .95rem; }
+.details dd { font-size: 1.05rem; font-weight: 500; }
+.details .price dd { font-family: var(--serif); font-size: 2.4rem; font-weight: 400; line-height: 1; }
+.details .cta { margin-top: 44px; }
+.details .note { margin-top: 14px; font-size: .9rem; color: var(--muted); }
 
-/* investimento */
-.price-box { max-width: 520px; margin: 40px auto 0; background: rgba(244,236,225,.06); border: 1px solid rgba(201,168,119,.35); border-radius: 22px; padding: clamp(30px, 5vw, 44px); text-align: center; }
-.price { font-family: var(--serif); font-size: clamp(3.6rem, 9vw, 5rem); line-height: 1; color: var(--cream); }
-.price small { font-family: var(--sans); font-size: 1.1rem; vertical-align: top; margin-right: 4px; color: var(--gold-2); }
-.price-sub { color: var(--gold-2); margin-top: 10px; }
-.price-list { list-style: none; margin: 26px 0 30px; display: grid; gap: 10px; text-align: left; }
-.price-list li { padding-left: 26px; position: relative; }
-.price-list li::before { content: '✓'; position: absolute; left: 0; color: var(--gold); font-weight: 700; }
+footer { background: var(--wine); color: rgba(243,234,223,.65); text-align: center; font-size: .85rem; padding: 32px 24px 100px; }
+footer a { color: var(--gold-soft); }
 
-/* faq */
-.faq { margin-top: 34px; }
-.faq details { border-bottom: 1px solid var(--line); padding: 20px 0; }
-.faq summary { cursor: pointer; font-weight: 700; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
-.faq summary::-webkit-details-marker { display: none; }
-.faq summary::after { content: '+'; font-family: var(--serif); font-size: 1.6rem; line-height: 1; color: var(--rose); }
-.faq details[open] summary::after { content: '−'; }
-.faq p { color: var(--muted); margin-top: 10px; }
-
-footer { padding: 40px 0 110px; text-align: center; font-size: .85rem; color: var(--muted); }
-footer a { color: var(--rose); }
-
-.sticky { position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 50; display: none; padding: 16px 20px; }
+.sticky { position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 10; text-align: center; display: none; box-shadow: 0 10px 30px -10px rgba(42,5,9,.5); }
 .sticky.on { display: block; }
 
-@media (max-width: 860px) {
-  .hero-grid, .about { grid-template-columns: 1fr; }
-  .hero-photo { order: -1; max-width: 420px; width: 100%; margin: 0 auto; }
-  .about-photo { max-width: 380px; width: 100%; }
-  .cards { grid-template-columns: 1fr; }
-  .hero .btn { width: 100%; }
+@media (max-width: 820px) {
+  .hero { grid-template-columns: 1fr; min-height: 0; }
+  .hero-photo { order: -1; height: 62vh; min-height: 420px; }
+  .hero-text { gap: 36px; }
+  .hero .btn, .details .btn { display: block; text-align: center; }
+  .details .row { grid-template-columns: 1fr; gap: 4px; }
 }
-@media (min-width: 861px) { .sticky { display: none !important; } }
+@media (min-width: 821px) { .sticky { display: none !important; } footer { padding-bottom: 32px; } }
 </style>
 </head>
 <body>
 
 <section class="hero">
-  <div class="wrap">
-    <p class="brand">Thais Ayumi</p>
-    <div class="hero-grid">
-      <div>
-        <p class="overline">Terapia individual</p>
-        <h1>Entender a sua história. <em>E mudar</em> a forma como você vive.</h1>
-        <p class="lead">Atendimento individual com Thais Ayumi, psicanalista, para a mulher que quer parar de repetir os mesmos padrões e começar a confiar em si para conduzir a própria vida.</p>
-        <div class="facts"><span>Exclusivo para mulheres</span><span>Online</span><span>50 minutos</span><span>1 vez por semana</span></div>
-        <a class="btn wa" href="https://wa.me/5531987438312?text=Ol%C3%A1%2C%20Thais%21%20Vim%20pelo%20site%20e%20quero%20agendar%20a%20terapia.">Quero agendar minha sessão</a>
-        <p class="note">Você fala direto comigo no WhatsApp pra combinar o horário.</p>
-      </div>
-      <div class="hero-photo"><img src="../img/autoridade-thais.jpg" alt="Thais Ayumi, psicanalista" width="1000" height="1500" fetchpriority="high"></div>
-    </div>
-  </div>
-</section>
-
-<section class="sec sec-paper">
-  <div class="wrap narrow">
-    <p class="overline">Pra quem é</p>
-    <h2>Talvez você já saiba <em>o que precisa mudar.</em></h2>
-    <p class="lead">E mesmo assim, na hora de agir, alguma coisa trava. A terapia é o lugar pra entender de onde vem isso.</p>
-    <ul class="list">
-      <li>Você aceita menos do que merece, no amor ou no trabalho, por medo de perder o que tem.</li>
-      <li>Você se diminui pra caber num relacionamento e depois não se reconhece mais.</li>
-      <li>Você sente que repete a mesma história, com pessoas diferentes.</li>
-      <li>Você sabe que precisa colocar um limite, mas não consegue sustentar.</li>
-      <li>Você se compara o tempo todo e sente que nunca é suficiente.</li>
-      <li>Você passou por uma dor, uma traição, um fim, e ainda não conseguiu se reerguer.</li>
-    </ul>
-    <p class="after">O que se repete na sua vida tem uma origem. Quando você entende essa origem, consegue escolher diferente.</p>
-  </div>
-</section>
-
-<section class="sec">
-  <div class="wrap">
-    <p class="overline">Como funciona</p>
-    <h2>Uma escuta profunda, <em>com direção.</em></h2>
-    <div class="cards">
-      <div class="card"><div class="n">01</div><h3>Base na psicanálise</h3><p>A gente olha pros seus padrões emocionais e relacionais, e pra história que fez você chegar até aqui.</p></div>
-      <div class="card"><div class="n">02</div><h3>Não é só escuta</h3><p>Eu trago estrutura e direcionamento ao longo do processo, pra que o que você entende vire mudança na sua vida.</p></div>
-      <div class="card"><div class="n">03</div><h3>No seu ritmo, toda semana</h3><p>Uma sessão por semana, de 50 minutos, online, de onde você estiver. Um horário fixo que é só seu.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="sec sec-paper">
-  <div class="wrap about">
-    <div class="about-photo"><img src="../img/thais-poltrona.jpg" alt="Thais Ayumi" width="900" height="1528" loading="lazy"></div>
+  <div class="hero-text">
+    <p class="name">Thais Ayumi</p>
     <div>
-      <p class="overline">Quem vai te atender</p>
-      <h2>Thais Ayumi</h2>
-      <p class="lead">Psicanalista e fundadora do The Confidence Club, uma comunidade de mulheres que decidiram se tornar a versão mais confiante de si mesmas.</p>
-      <p>Meu trabalho é com a mulher que quer fortalecer a autoestima, se posicionar e viver os seus relacionamentos sem se abandonar pra isso. Na terapia individual, a gente faz esse caminho a partir da sua história, no seu tempo.</p>
+      <h1>Terapia para a mulher que cansou de se abandonar.</h1>
+      <p class="hero-sub">Psicanálise online, uma vez por semana, para entender os padrões que se repetem na sua vida e escolher diferente.</p>
+      <a class="btn" href="https://wa.me/5531987438312?text=Ol%C3%A1%2C%20Thais%21%20Vim%20pelo%20site%20e%20quero%20agendar%20a%20terapia.">Agendar pelo WhatsApp</a>
     </div>
+    <p class="hero-meta">Atendimento exclusivo para mulheres</p>
   </div>
+  <div class="hero-photo"><img src="../img/autoridade-thais.jpg" alt="Thais Ayumi, psicanalista" width="1000" height="1500" fetchpriority="high"></div>
 </section>
 
-<section class="sec sec-wine" id="investimento">
-  <div class="wrap">
-    <div style="text-align:center">
-      <p class="overline">Investimento</p>
-      <h2>O seu horário, <em>toda semana.</em></h2>
-    </div>
-    <div class="price-box">
-      <div class="price"><small>R$</small>500</div>
-      <p class="price-sub">por sessão</p>
-      <ul class="price-list">
-        <li>Sessão individual de 50 minutos, só para mulheres</li>
-        <li>Online, por videochamada</li>
-        <li>Uma vez por semana, em horário fixo</li>
-        <li>Agendamento direto comigo, pelo WhatsApp</li>
-      </ul>
-      <a class="btn wa" href="https://wa.me/5531987438312?text=Ol%C3%A1%2C%20Thais%21%20Vim%20pelo%20site%20e%20quero%20agendar%20a%20terapia." style="width:100%">Quero agendar minha sessão</a>
-    </div>
-  </div>
+<section class="letter">
+  <p>Você aceita menos do que merece. Se diminui pra caber numa relação. Vive a mesma história com pessoas diferentes.</p>
+  <p class="soft">Nada disso é acaso. O que se repete tem uma origem, e quando você entende essa origem, passa a escolher de outro jeito.</p>
+  <p>É esse o trabalho que a gente faz juntas.</p>
 </section>
 
-<section class="sec">
-  <div class="wrap narrow">
-    <p class="overline">Dúvidas</p>
-    <h2>Perguntas frequentes</h2>
-    <div class="faq">
-      <details><summary>Como funciona a sessão online?</summary><p>É uma videochamada de 50 minutos, só eu e você. Basta um lugar reservado, onde você possa falar à vontade, e uma boa conexão.</p></details>
-      <details><summary>Com que frequência são as sessões?</summary><p>Uma vez por semana, num horário fixo que a gente combina juntas. A regularidade faz parte do processo.</p></details>
-      <details><summary>Quanto tempo dura o processo?</summary><p>Depende de cada pessoa e do que você traz. Não existe um número fechado de sessões. A gente vai acompanhando juntas como você está avançando.</p></details>
-      <details><summary>Como faço pra agendar?</summary><p>Clica no botão e me chama no WhatsApp. Lá a gente vê os horários disponíveis e eu te passo como funciona o pagamento.</p></details>
-    </div>
+<section class="details">
+  <dl>
+    <div class="row"><dt>Sessão</dt><dd>Individual, 50 minutos</dd></div>
+    <div class="row"><dt>Formato</dt><dd>Online, por videochamada</dd></div>
+    <div class="row"><dt>Frequência</dt><dd>Uma vez por semana, horário fixo</dd></div>
+    <div class="row price"><dt>Investimento</dt><dd>R$ 500</dd></div>
+  </dl>
+  <div class="cta">
+    <a class="btn" id="cta2" href="https://wa.me/5531987438312?text=Ol%C3%A1%2C%20Thais%21%20Vim%20pelo%20site%20e%20quero%20agendar%20a%20terapia.">Agendar pelo WhatsApp</a>
+    <p class="note">Você fala direto comigo pra ver os horários disponíveis.</p>
   </div>
 </section>
 
 <footer>
-  <div class="wrap">
-    <p>Thais Ayumi · Psicanalista · <a href="../">thaisayumi.com.br</a></p>
-    <p>WhatsApp: (31) 98743-8312</p>
-  </div>
+  <p>Thais Ayumi, psicanalista e fundadora do The Confidence Club</p>
+  <p><a href="../">thaisayumi.com.br</a></p>
 </footer>
 
-<a class="btn sticky wa" href="https://wa.me/5531987438312?text=Ol%C3%A1%2C%20Thais%21%20Vim%20pelo%20site%20e%20quero%20agendar%20a%20terapia.">Agendar pelo WhatsApp</a>
+<a class="btn sticky" href="https://wa.me/5531987438312?text=Ol%C3%A1%2C%20Thais%21%20Vim%20pelo%20site%20e%20quero%20agendar%20a%20terapia.">Agendar pelo WhatsApp</a>
 
 <script>
-  (function () {
-    var s = document.querySelector('.sticky'), h = document.querySelector('.hero .btn'), inv = document.getElementById('investimento');
-    function upd() {
-      var past = h.getBoundingClientRect().bottom < 0;
-      var r = inv.getBoundingClientRect(), inside = r.top < innerHeight && r.bottom > 0;
-      s.classList.toggle('on', past && !inside);
-    }
-    addEventListener('scroll', upd, { passive: true }); upd();
-  })();
+(function () {
+  var s = document.querySelector('.sticky'), a = document.querySelector('.hero .btn'), b = document.getElementById('cta2');
+  function vis(el) { var r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; }
+  function upd() { s.classList.toggle('on', a.getBoundingClientRect().bottom < 0 && !vis(b)); }
+  addEventListener('scroll', upd, { passive: true }); upd();
+})();
 </script>
 </body>
 </html>
