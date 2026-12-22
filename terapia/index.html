@@ -7,11 +7,11 @@
 <meta name="description" content="Terapia individual online com Thais Ayumi, psicanalista. Só para mulheres. Sessões de 50 minutos, R$500.">
 <meta property="og:title" content="Terapia individual | Thais Ayumi">
 <meta property="og:description" content="Psicanálise online com Thais Ayumi. Atendimento só para mulheres, sessões de 50 minutos.">
-<meta property="og:image" content="https://thaisayumi.com.br/img/autoridade-thais.jpg">
+<meta property="og:image" content="https://thaisayumi.com.br/terapia/img/thais-terapia.jpg">
 <meta name="theme-color" content="#2A0509">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="preload" as="font" type="font/woff2" href="../manifeste/fonts/instrument-serif.woff2" crossorigin>
-<link rel="preload" as="image" href="../img/autoridade-thais.jpg">
+<link rel="preload" as="image" href="img/thais-terapia.jpg">
 <style>
 @font-face { font-family: 'Instrument Serif'; font-weight: 400; font-display: swap; src: url(../manifeste/fonts/instrument-serif.woff2) format('woff2'); }
 @font-face { font-family: 'Instrument Serif'; font-style: italic; font-weight: 400; font-display: swap; src: url(../manifeste/fonts/instrument-serif-italic.woff2) format('woff2'); }
@@ -45,7 +45,7 @@ a:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
 .hero .btn { margin-top: 40px; }
 .hero-meta { font-size: .9rem; color: rgba(243,234,223,.6); }
 .hero-photo { position: relative; overflow: hidden; background: #e9ddd0; }
-.hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 42% 28%; }
+.hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
 
 .letter-wrap { background: var(--paper); }
 .letter { max-width: 640px; margin: 0 auto; padding: clamp(80px, 12vw, 150px) 24px; }
@@ -62,6 +62,18 @@ a:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
 .details .cta { margin-top: 44px; }
 .details .note { margin-top: 14px; font-size: .9rem; color: var(--muted); }
 
+.letter h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.2rem, 4.6vw, 3.2rem); line-height: 1.05; color: var(--wine); margin-bottom: 36px; }
+.letter p { font-size: clamp(1.35rem, 2.6vw, 1.85rem) !important; }
+.about { background: var(--ink); color: var(--cream); padding: clamp(80px, 11vw, 140px) 24px; background-image: radial-gradient(ellipse 60% 60% at 100% 0%, rgba(201,168,119,.14), transparent 70%); }
+.about-in { max-width: 980px; margin: 0 auto; display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(32px, 6vw, 72px); align-items: center; }
+.about-photo { border-radius: 180px 180px 4px 4px; overflow: hidden; aspect-ratio: 3/4; }
+.about-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.about h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.4rem, 5vw, 3.6rem); line-height: 1; margin-bottom: 26px; }
+.about p { color: var(--gold-soft); font-size: 1.05rem; }
+.about p + p { margin-top: 16px; }
+.about p.close { font-family: var(--serif); font-size: 1.6rem; line-height: 1.25; color: var(--cream); margin-top: 28px; }
+.details .per { font-family: var(--sans); font-size: 1rem; color: var(--muted); }
+@media (max-width: 820px) { .about-in { grid-template-columns: 1fr; } .about-photo { max-width: 340px; width: 100%; } }
 footer { background: var(--ink); color: rgba(243,234,223,.65); text-align: center; font-size: .85rem; padding: 32px 24px 100px; }
 footer a { color: var(--gold-soft); }
 
@@ -84,29 +96,42 @@ footer a { color: var(--gold-soft); }
   <div class="hero-text">
     <p class="name">Thais Ayumi</p>
     <div>
-      <h1>Terapia para a mulher que cansou de se abandonar.</h1>
-      <p class="hero-sub">Psicanálise online para entender os padrões que se repetem na sua vida e escolher diferente.</p>
+      <h1>Terapia para a mulher que sabe que merece mais da vida.</h1>
+      <p class="hero-sub">Psicanálise online para compreender o que te limita, romper padrões emocionais e construir uma vida mais alinhada aos seus desejos.</p>
       <a class="btn" href="#sessao">Quero agendar minha sessão</a>
     </div>
-    <p class="hero-meta">Atendimento exclusivo para mulheres</p>
+    <p class="hero-meta">Atendimento exclusivo para mulheres.</p>
   </div>
-  <div class="hero-photo"><img src="../img/autoridade-thais.jpg" alt="Thais Ayumi, psicanalista" width="1000" height="1500" fetchpriority="high"></div>
+  <div class="hero-photo"><img src="img/thais-terapia.jpg" alt="Thais Ayumi, psicanalista" width="1200" height="1758" fetchpriority="high"></div>
 </section>
 
 <div class="letter-wrap"><section class="letter">
-  <p>Você aceita menos do que merece. Se diminui pra caber numa relação. Vive a mesma história com pessoas diferentes.</p>
-  <p class="soft">Nada disso é acaso. O que se repete tem uma origem, e quando você entende essa origem, passa a escolher de outro jeito.</p>
+  <h2>O que te impede de viver a vida que você deseja?</h2>
+  <p>Você sabe que tem potencial, mas duvida da sua própria capacidade. Aceita menos do que deseja nos relacionamentos. Tem grandes ambições, mas sente que algo sempre te impede de avançar.</p>
+  <p class="soft">O que se repete na sua vida tem uma história. Compreender essa história pode transformar a maneira como você se enxerga, se relaciona e faz suas escolhas.</p>
   <p>É esse o trabalho que a gente faz juntas.</p>
 </section></div>
+
+<section class="about">
+  <div class="about-in">
+    <div class="about-photo"><img src="../img/autoridade-thais.jpg" alt="Thais Ayumi" width="1000" height="1500" loading="lazy"></div>
+    <div class="about-text">
+      <h2>Prazer, Thais Ayumi.</h2>
+      <p>Sou psicanalista e meu trabalho é ajudar mulheres a desenvolverem uma autoestima sólida, construírem relacionamentos saudáveis e superarem as barreiras emocionais que dificultam sua realização pessoal e profissional.</p>
+      <p>Minha abordagem é ativa e reflexiva. Você encontrará um espaço de escuta, mas também de questionamentos, interpretações e novas perspectivas.</p>
+      <p class="close">Mais do que compreender quem você é, a proposta é transformar a maneira como você vive.</p>
+    </div>
+  </div>
+</section>
 
 <section class="details" id="sessao">
   <dl>
     <div class="row"><dt>Sessão</dt><dd>Individual, 50 minutos</dd></div>
     <div class="row"><dt>Formato</dt><dd>Online, por videochamada</dd></div>
-    <div class="row price"><dt>Investimento</dt><dd>R$ 500</dd></div>
+    <div class="row price"><dt>Investimento</dt><dd>R$ 500 <span class="per">por sessão</span></dd></div>
   </dl>
   <div class="cta">
-    <a class="btn" id="cta2" href="https://wa.me/5531987438312?text=Ol%C3%A1%2C%20Thais%21%20Vim%20pelo%20site%20e%20quero%20agendar%20a%20terapia.">Agendar pelo WhatsApp</a>
+    <a class="btn" id="cta2" href="https://wa.me/5531987438312?text=Ol%C3%A1%2C%20Thais%21%20Vim%20pelo%20site%20e%20quero%20agendar%20a%20terapia.">Quero agendar minha sessão</a>
     <p class="note">Você fala direto comigo pra ver os horários disponíveis.</p>
   </div>
 </section>
